@@ -56,20 +56,38 @@ Components, in order:
   padding: 0.875rem 1.5rem; border-radius: var(--radius-sm);
   font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1;
   border: 1px solid transparent; cursor: pointer; white-space: nowrap; text-decoration: none;
-  transition: background 150ms, color 150ms, border-color 150ms, box-shadow 150ms;
+  transition: background 150ms, color 150ms, border-color 150ms, box-shadow 150ms, transform 150ms;
 }
 .btn:focus-visible { outline: 3px solid var(--action-secondary-glow); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active:not(:disabled):not(.is-disabled) { transform: translateY(1px); box-shadow: var(--shadow); }
+}
 
+/* Primary */
 .btn-primary   { background: var(--action-primary-base); color: var(--action-primary-contrast); border-color: var(--action-primary-base); }
-.btn-primary:hover   { background: var(--action-primary-hover); border-color: var(--action-primary-hover); }
+.btn-primary:hover:not(:disabled):not(.is-disabled)   { background: var(--action-primary-hover); border-color: var(--action-primary-hover); }
+.btn-primary:active:not(:disabled):not(.is-disabled)   { background: var(--action-primary-active); border-color: var(--action-primary-active); }
+.btn-primary:disabled,
+.btn-primary.is-disabled { background: var(--gray-30); color: var(--gray-70); border-color: var(--gray-30); cursor: not-allowed; transform: none; }
+.btn-primary.is-loading { opacity: 0.7; pointer-events: none; }
+.btn-primary.is-error { background: var(--ui-error-accent); border-color: var(--ui-error-accent); color: var(--action-primary-contrast); }
+.btn-primary.is-success { background: var(--ui-success-accent); border-color: var(--ui-success-accent); color: var(--action-primary-contrast); }
 
 /* Secondary: transparent default, Action Main (blue) border + text, Action Hover bg on hover */
 .btn-secondary { background: transparent; color: var(--action-secondary-base); border-color: var(--action-secondary-base); }
-.btn-secondary:hover { background: var(--ui-highlight-base); border-color: var(--action-secondary-hover); }
+.btn-secondary:hover:not(:disabled):not(.is-disabled) { background: var(--ui-highlight-base); border-color: var(--action-secondary-hover); color: var(--action-secondary-hover); }
+.btn-secondary:active:not(:disabled):not(.is-disabled) { background: var(--ui-highlight-base); border-color: var(--action-secondary-active); color: var(--action-secondary-active); }
+.btn-secondary:disabled,
+.btn-secondary.is-disabled { background: var(--gray-30); color: var(--gray-70); border-color: var(--gray-30); cursor: not-allowed; transform: none; }
+.btn-secondary.is-loading { opacity: 0.7; pointer-events: none; }
 
 /* Tertiary: transparent default, Action Hover bg on hover (not green) */
 .btn-tertiary  { background: transparent; color: var(--type-secondary); border-color: var(--gray-40); }
-.btn-tertiary:hover  { background: var(--gray-20); border-color: var(--gray-50); }
+.btn-tertiary:hover:not(:disabled):not(.is-disabled)  { background: var(--gray-20); border-color: var(--gray-50); }
+.btn-tertiary:active:not(:disabled):not(.is-disabled)  { background: var(--gray-30); border-color: var(--gray-60); }
+.btn-tertiary:disabled,
+.btn-tertiary.is-disabled { background: var(--gray-30); color: var(--gray-70); border-color: var(--gray-30); cursor: not-allowed; transform: none; }
+.btn-tertiary.is-loading { opacity: 0.7; pointer-events: none; }
 
 .btn-white     { background: var(--action-light-base); color: var(--action-light-contrast); border-color: var(--action-light-base); }
 .btn-white:hover     { background: var(--gray-20); border-color: var(--gray-20); }
@@ -137,11 +155,11 @@ The accessibility-wired form pattern. Always wrap an input in a `.field` so the 
   padding: 0 0.875rem;
   border: 1px solid var(--gray-50); border-radius: var(--radius-sm);
   font-family: 'Inter', sans-serif; font-size: 0.875rem; color: var(--type-secondary);
-  background: #fff; outline: none; width: 100%;
+  background: var(--ui-core-base); outline: none; width: 100%;
   transition: border-color 150ms, box-shadow 150ms;
 }
 .field-input::placeholder { color: var(--gray-60); }
-.field-input:focus { border-color: var(--action-secondary-base); box-shadow: 0 0 0 3px rgba(5,100,194,0.15); }
+.field-input:focus-visible { border-color: var(--action-secondary-base); box-shadow: 0 0 0 3px rgba(5,100,194,0.15); }
 .field-input:disabled { background: var(--gray-10); color: var(--gray-70); cursor: not-allowed; border-color: var(--gray-30); }
 
 .field-input.is-error     { border-color: var(--ui-error-accent);     background: var(--ui-error-base); }
@@ -344,7 +362,7 @@ The selected/recommended plan pattern. **Blue theme — never green.** Green is 
   position: relative;
   display: flex; align-items: flex-start; gap: 0.75rem;
   padding: 1rem 1.125rem; border-radius: var(--radius-sm);
-  border: 1px solid var(--gray-50); background: #fff; cursor: pointer;
+  border: 1px solid var(--gray-50); background: var(--ui-core-base); cursor: pointer;
   transition: border-color 150ms, background 150ms, box-shadow 150ms;
 }
 .toggle-group--pill .toggle-item { border-radius: var(--radius-md); padding: 1rem 1.25rem; }
@@ -353,7 +371,7 @@ The selected/recommended plan pattern. **Blue theme — never green.** Green is 
 .toggle-item input {
   appearance: none; -webkit-appearance: none;
   width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px;
-  border: 2px solid var(--gray-50); background: #fff; cursor: pointer;
+  border: 2px solid var(--gray-50); background: var(--ui-core-base); cursor: pointer;
   transition: border-color 150ms, background 150ms;
 }
 .toggle-item input[type="radio"] { border-radius: 50%; }
@@ -365,7 +383,12 @@ The selected/recommended plan pattern. **Blue theme — never green.** Green is 
 }
 .toggle-item input[type="radio"]:checked {
   background-image: none;
-  box-shadow: inset 0 0 0 4px #fff;
+  box-shadow: inset 0 0 0 4px var(--ui-core-base);
+}
+.toggle-item input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(5,100,194,0.15);
+  border-color: var(--action-secondary-base);
+  outline: none;
 }
 
 /* Body */
@@ -473,29 +496,52 @@ Pill badges for status, categories, labels.
 
 ## 7 · Notice
 
-Inline feedback banners for info, success, warning, error. Single-line format: **bold title** followed by regular body text. Vertically centred icon + text. Sits in-flow, smaller than a Card.
+Inline feedback banners in four variants: info, success (confirmation), warning, error. Stacked layout with bold title on its own line, supporting body text below, and an optional action link. Icon top-aligned with the text block. Sits in-flow, smaller than a Card.
 
 ### HTML
 
 ```html
-<div class="notice notice-success" role="status" data-aods="notice">
-  <i class="ico ico-tick-circle notice-icon" aria-hidden="true"></i>
-  <div><strong>Delivery confirmed.</strong> Your order will arrive tomorrow between 8am and 6pm.</div>
-</div>
-
-<div class="notice notice-highlight" role="note" data-aods="notice">
+<!-- Basic (no link) -->
+<div class="notice notice-info" role="note" data-aods="notice">
   <i class="ico ico-info notice-icon" aria-hidden="true"></i>
-  <div><strong>Professional installation available.</strong> Add fitting for £69 and our engineers will install and test your machine.</div>
+  <div class="notice-content">
+    <strong class="notice-title">Info alert</strong>
+    <span class="notice-body">Some warm copy to complement it</span>
+  </div>
 </div>
 
 <div class="notice notice-warning" role="note" data-aods="notice">
-  <i class="ico ico-warning notice-icon" aria-hidden="true"></i>
-  <div><strong>Only 3 left in stock.</strong> Installation slots for this week are filling up fast.</div>
+  <i class="ico ico-info notice-icon" aria-hidden="true"></i>
+  <div class="notice-content">
+    <strong class="notice-title">Warning alert</strong>
+    <span class="notice-body">Some warm copy to complement it</span>
+  </div>
+</div>
+
+<div class="notice notice-success" role="status" data-aods="notice">
+  <i class="ico ico-tick-circle notice-icon" aria-hidden="true"></i>
+  <div class="notice-content">
+    <strong class="notice-title">Confirmation alert</strong>
+    <span class="notice-body">Some warm copy to complement it</span>
+  </div>
 </div>
 
 <div class="notice notice-error" role="alert" data-aods="notice">
   <i class="ico ico-cancel-circle notice-icon" aria-hidden="true"></i>
-  <div><strong>Payment declined.</strong> Check your card details and try again, or use a different payment method.</div>
+  <div class="notice-content">
+    <strong class="notice-title">Error alert</strong>
+    <span class="notice-body">Some warm copy to complement it</span>
+  </div>
+</div>
+
+<!-- With action link -->
+<div class="notice notice-info" role="note" data-aods="notice">
+  <i class="ico ico-info notice-icon" aria-hidden="true"></i>
+  <div class="notice-content">
+    <strong class="notice-title">Info alert</strong>
+    <span class="notice-body">Some warm copy to complement it</span>
+    <a href="#" class="notice-link">Call to action</a>
+  </div>
 </div>
 ```
 
@@ -503,44 +549,59 @@ Inline feedback banners for info, success, warning, error. Single-line format: *
 
 ```css
 .notice {
-  display: flex; gap: 0.75rem; align-items: center;
-  padding: 1rem 1.25rem; border-radius: var(--radius-sm);
+  display: flex; gap: 0.5rem; align-items: flex-start;
+  padding: 0.75rem; border-radius: var(--radius-sm);
   font-family: 'Inter', sans-serif;
-  font-size: 0.875rem; line-height: 1.625;
+  font-size: 0.75rem; line-height: 1.625;
 }
-.notice-icon { flex-shrink: 0; font-size: 1.125rem; line-height: 1; }
+.notice-icon { flex-shrink: 0; width: 1.5rem; height: 1.5rem; font-size: 1.5rem; line-height: 1; }
+.notice-content { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; }
+.notice-title { font-weight: 700; color: var(--type-primary); display: block; }
+.notice-body  { font-weight: 400; color: var(--type-tertiary); display: block; }
+.notice-link  { font-weight: 700; color: var(--action-secondary-base); text-decoration: none; padding-top: 2px; }
+.notice-link:hover { text-decoration: underline; }
 
-.notice-success   { background: var(--ui-success-base); color: var(--type-secondary); }
-.notice-success .notice-icon { color: var(--action-primary-base); }
+.notice-info      { background: var(--ui-highlight-base); }
+.notice-info .notice-icon { color: var(--action-secondary-base); }
 
-.notice-highlight { background: var(--ui-highlight-base); color: var(--type-secondary); }
-.notice-highlight .notice-icon { color: var(--action-secondary-base); }
-
-.notice-warning   { background: var(--ui-warning-base); color: var(--type-secondary); }
+.notice-warning   { background: var(--notice-warning-bg, #ffe3c2); }
 .notice-warning .notice-icon { color: var(--ui-warning-accent); }
 
-.notice-error     { background: var(--ui-error-base); color: var(--type-secondary); }
-.notice-error .notice-icon { color: var(--ui-error-accent); }
+.notice-success   { background: var(--notice-success-bg, #befcc8); }
+.notice-success .notice-icon { color: var(--action-primary-base); }
 
-.notice strong    { font-weight: 700; color: var(--type-primary); }
+.notice-error     { background: var(--notice-error-bg, #ffd8d2); }
+.notice-error .notice-icon { color: var(--ui-error-accent); }
 ```
+
+### Tokens (add to `:root`)
+
+```css
+--notice-warning-bg: #ffe3c2;
+--notice-success-bg: #befcc8;
+--notice-error-bg: #ffd8d2;
+```
+
+> Info uses the existing `--ui-highlight-base` (#edf2ff). The other three variants use purpose-built notice surface tokens because the production component backgrounds are more saturated than the generic `ui-*-base` surfaces.
 
 ### Icons per variant
 
 | Variant | Icon class | Colour token |
 |---------|-----------|--------------|
+| `notice-info` | `ico-info` | `--action-secondary-base` (blue) |
+| `notice-warning` | `ico-info` | `--ui-warning-accent` (orange) |
 | `notice-success` | `ico-tick-circle` | `--action-primary-base` (green) |
-| `notice-highlight` | `ico-info` | `--action-secondary-base` (blue) |
-| `notice-warning` | `ico-warning` | `--ui-warning-accent` (orange) |
 | `notice-error` | `ico-cancel-circle` | `--ui-error-accent` (red) |
 
 ### Rules
 
 - `role="alert"` for errors (assertive announcement). `role="status"` for confirmations. `role="note"` for everything else.
-- Text format: **Bold statement.** Followed by supporting detail in regular weight — all on one line.
+- Layout is stacked: **title** on line 1, body on line 2, optional link on line 3.
+- Icons are top-aligned with the text block (flex-start), not vertically centred.
+- Icon size is 24×24px. All icons use filled circle variants.
+- The action link uses `--action-secondary-base` (blue) with bold weight. It appears only when a CTA is needed.
 - Keep notices to one or two sentences max. If you need more, use a Card.
-- Icons are vertically centred with the text, not top-aligned.
-- Background colours use the semantic `ui-*` surface tokens. Icon colour matches the variant's accent.
+- Warning uses the same `ico-info` icon as info — just in orange.
 
 ---
 
@@ -576,7 +637,7 @@ The default surface. 16px radius, 1px border, 24px padding. Use `card-raised` fo
 
 ```css
 .card {
-  background: #fff; border: 1px solid var(--gray-40);
+  background: var(--ui-core-base); border: 1px solid var(--gray-40);
   border-radius: var(--radius-md); padding: 1.5rem;
 }
 .card-raised    { box-shadow: var(--shadow-md); }
@@ -678,7 +739,7 @@ Progressive disclosure for FAQ, product details, supplementary content. Not for 
 .accordion-item:last-child { border-bottom: none; }
 .accordion-header {
   display: flex; align-items: center; justify-content: space-between;
-  width: 100%; padding: 1rem; background: #fff; border: none; cursor: pointer;
+  width: 100%; padding: 1rem; background: var(--ui-core-base); border: none; cursor: pointer;
   font-family: 'SmileyFace', Georgia, serif; font-size: 1rem; font-weight: 700; color: var(--type-primary);
   text-align: left; transition: background 150ms;
 }
@@ -756,11 +817,16 @@ Rule: show after a 300ms delay; under 300ms, show nothing. For waits over 2s, us
 
 ## 14 · Nav (Header)
 
-White header with AO logo, icon navigation, search bar, and a green accent bar. Responsive: simplified icon bar + search row on mobile, full nav + search + categories on desktop.
+White header with AO logo, icon navigation, search bar, and a green accent bar. Two main variants: the **Core Site Header** (used on browse/product/account pages) and the **Checkout Header** (used on checkout/basket flows). The core header is fully responsive — simplified icon bar + search row on mobile, full nav + search + categories on desktop.
 
-**Variants:** `mobile` (logo + menu + sign-in/basket, search below) · `desktop` (logo + search + icons + categories) · `checkout` (simplified, logo + help + basket) · `basket` (simplified, logo + account + help + basket)
+**Variants:** `core` (full site header — mobile + desktop) · `checkout` (simplified, logo + phone info center + help/basket icons) · `basket` (simplified, logo + account + help + basket)
 
-### HTML — Mobile
+**When to use which:**
+- PDP, category, search, account, homepage → **Core Site Header**
+- Checkout, payment, order confirmation → **Checkout Header**
+- Basket page → **Basket Header** (same as checkout but adds Account icon)
+
+### HTML — Core Site Header (Mobile)
 
 ```html
 <header data-aods="nav">
@@ -777,12 +843,12 @@ White header with AO logo, icon navigation, search bar, and a green accent bar. 
       <i class="ico ico-account nav-icon-img" aria-hidden="true"></i>
       <span class="nav-icon-label">Sign In</span>
     </a>
-    <a href="/basket" class="nav-icon nav-icon--badge" data-count="1">
+    <a href="/basket" class="nav-icon nav-icon--badge" data-count="2" aria-label="Basket, 2 items">
       <i class="ico ico-basket nav-icon-img" aria-hidden="true"></i>
       <span class="nav-icon-label">Basket</span>
     </a>
   </nav>
-  <div class="nav-search nav-search--mobile">
+  <div class="nav-search--mobile">
     <input class="nav-search-input" type="search" placeholder="Search products, brands or advice">
     <button class="nav-search-btn" aria-label="Search"><i class="ico ico-search" aria-hidden="true"></i></button>
   </div>
@@ -793,39 +859,37 @@ White header with AO logo, icon navigation, search bar, and a green accent bar. 
 </header>
 ```
 
-### HTML — Desktop
+### HTML — Core Site Header (Desktop)
 
 ```html
 <header data-aods="nav">
   <div class="nav-desktop">
-    <a href="/" class="nav-logo nav-logo--lg" aria-label="AO Home">
-      <i class="ico ico-ao-logo" aria-hidden="true"></i>
-    </a>
-    <div class="nav-desktop-right">
-      <div class="nav-desktop-top">
-        <div class="nav-search">
-          <input class="nav-search-input" type="search" placeholder="Search products, brands or advice">
-          <button class="nav-search-btn" aria-label="Search"><i class="ico ico-search" aria-hidden="true"></i> Let's Go!</button>
-        </div>
-        <div class="nav-desktop-icons">
-          <a href="/track" class="nav-icon"><i class="ico ico-track-your-order nav-icon-img" aria-hidden="true"></i><span class="nav-icon-label">Track Order</span></a>
-          <a href="/account" class="nav-icon"><i class="ico ico-account nav-icon-img" aria-hidden="true"></i><span class="nav-icon-label">Sign In</span></a>
-          <a href="/basket" class="nav-icon nav-icon--badge" data-count="1"><i class="ico ico-basket nav-icon-img" aria-hidden="true"></i><span class="nav-icon-label">Basket</span></a>
-        </div>
+    <div class="nav-desktop-top">
+      <a href="/" class="nav-logo" aria-label="AO Home">
+        <i class="ico ico-ao-logo" aria-hidden="true"></i>
+      </a>
+      <div class="nav-search">
+        <input class="nav-search-input" type="search" placeholder="Search products, brands or advice">
+        <button class="nav-search-btn"><i class="ico ico-search" aria-hidden="true"></i> Let's Go!</button>
       </div>
-      <nav class="nav-categories">
-        <a href="/appliances">Appliances</a>
-        <a href="/tv">TV & Audio</a>
-        <a href="/computing">Computing & Gaming</a>
-        <a href="/mobile">Mobile Phones</a>
-        <a href="/smart-tech">Smart Tech</a>
-        <a href="/floorcare">Floorcare</a>
-        <a href="/deals" class="nav-categories-deals">Deals</a>
-        <a href="/summer-of-football" class="nav-categories-promo">Summer of Football</a>
-        <a href="/membership">AO Membership</a>
-        <a href="/help" class="nav-categories-help">Help & Advice</a>
-      </nav>
+      <div class="nav-desktop-icons">
+        <a href="/track" class="nav-icon"><i class="ico ico-track nav-icon-img" aria-hidden="true"></i><span class="nav-icon-label">Track Order</span></a>
+        <a href="/account" class="nav-icon"><i class="ico ico-account nav-icon-img" aria-hidden="true"></i><span class="nav-icon-label">Sign In</span></a>
+        <a href="/basket" class="nav-icon nav-icon--badge" data-count="2" aria-label="Basket, 2 items"><i class="ico ico-basket nav-icon-img" aria-hidden="true"></i><span class="nav-icon-label">Basket</span></a>
+      </div>
     </div>
+    <nav class="nav-categories">
+      <a href="/appliances">Appliances</a>
+      <a href="/tv">TV &amp; Audio</a>
+      <a href="/computing">Computing &amp; Gaming</a>
+      <a href="/mobile">Mobile Phones</a>
+      <a href="/smart-tech">Smart Tech</a>
+      <a href="/floorcare">Floorcare</a>
+      <a href="/deals" class="nav-categories-deals">Deals</a>
+      <a href="/summer-of-football" class="nav-categories-promo">Summer of Football</a>
+      <a href="/membership">AO Membership</a>
+      <a href="/help" class="nav-categories-help">Help &amp; Advice</a>
+    </nav>
   </div>
   <div class="nav-accent"></div>
   <div class="nav-proposition">
@@ -838,7 +902,9 @@ White header with AO logo, icon navigation, search bar, and a green accent bar. 
 </header>
 ```
 
-### HTML — Checkout (simplified)
+> **Note:** Mobile and desktop headers are both present in a single `<header data-aods="nav">` element. The CSS responsive rules show/hide the appropriate sections. See the full responsive pattern below.
+
+### HTML — Checkout Header
 
 ```html
 <header data-aods="nav">
@@ -846,12 +912,16 @@ White header with AO logo, icon navigation, search bar, and a green accent bar. 
     <a href="/" class="nav-logo" aria-label="AO Home">
       <i class="ico ico-ao-logo" aria-hidden="true"></i>
     </a>
+    <div class="nav-checkout-center">
+      <p class="nav-checkout-phone"><strong>0161 470 1600</strong> Open weekdays <strong>8am - 7pm</strong> (sales open at 8:30am), weekends <strong>8am - 5pm</strong></p>
+      <p class="nav-checkout-sub">We're here to help. Calls charged at standard rate, even on mobile</p>
+    </div>
     <div class="nav-checkout-icons">
-      <a href="/help" class="nav-icon">
+      <a href="/help" class="nav-icon nav-checkout-help" aria-label="Help">
         <i class="ico ico-call nav-icon-img" aria-hidden="true"></i>
         <span class="nav-icon-label">Help</span>
       </a>
-      <a href="/basket" class="nav-icon">
+      <a href="/basket" class="nav-icon nav-icon--badge" aria-label="Basket, 1 item" data-count="1">
         <i class="ico ico-basket nav-icon-img" aria-hidden="true"></i>
         <span class="nav-icon-label">Basket</span>
       </a>
@@ -860,6 +930,8 @@ White header with AO logo, icon navigation, search bar, and a green accent bar. 
   <div class="nav-accent"></div>
 </header>
 ```
+
+> **Responsive behaviour:** `.nav-checkout-center` is hidden on mobile (`display: none`) and shown from `sm` (544px) upward. The Help icon (`.nav-checkout-help`) is shown on mobile and hidden on desktop (where the phone number replaces it).
 
 ### HTML — Basket (simplified)
 
@@ -892,25 +964,68 @@ White header with AO logo, icon navigation, search bar, and a green accent bar. 
 
 ```css
 /* Nav — Header */
-[data-aods="nav"] { position: sticky; top: 0; z-index: 20; }
+[data-aods="nav"] { position: sticky; top: 0; z-index: 20; background: var(--ui-core-base); }
 
 /* Mobile nav */
 .nav-mobile {
-  background: #fff;
+  max-width: 1200px; margin: 0 auto;
+  background: var(--ui-core-base);
   display: flex; align-items: center; gap: 0.75rem;
   padding: 0.75rem 1rem;
 }
 .nav-mobile-spacer { flex: 1; }
 
-/* Desktop nav */
-.nav-desktop {
-  background: #fff;
-  display: flex; gap: 1.5rem; align-items: flex-start;
-  padding: 1.25rem 2rem 0;
+/* Mobile search row */
+.nav-search--mobile {
+  display: flex; padding: 0 1rem 0.75rem; background: #fff;
 }
-.nav-desktop-right { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
-.nav-desktop-top { display: flex; align-items: center; gap: 2rem; }
-.nav-desktop-icons { display: flex; gap: 1.5rem; flex-shrink: 0; }
+.nav-search--mobile .nav-search-input {
+  flex: 1; padding: 0 1rem; height: 44px;
+  border: 1px solid var(--gray-40); border-right: none;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  font-family: 'Inter', sans-serif; font-size: 0.875rem;
+  color: var(--type-secondary); outline: none;
+}
+.nav-search--mobile .nav-search-input::placeholder { color: var(--gray-60); }
+.nav-search--mobile .nav-search-btn {
+  padding: 0 1.25rem; height: 44px;
+  background: var(--action-primary-base); border: none;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.25rem;
+}
+
+/* Desktop nav */
+.nav-desktop { background: #fff; }
+.nav-desktop-top {
+  display: flex; align-items: center;
+  padding: 0.75rem 2rem; gap: 2rem;
+}
+.nav-desktop-top .nav-logo { flex-shrink: 0; }
+.nav-desktop-top .nav-logo .ico { font-size: 3.5rem; color: var(--brand-primary-base); }
+.nav-desktop-top .nav-search {
+  flex: 1; max-width: 520px; margin: 0 auto; display: flex;
+}
+.nav-desktop-top .nav-search-input {
+  flex: 1; padding: 0 1rem; height: 44px;
+  border: 1px solid var(--gray-40); border-right: none;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  font-family: 'Inter', sans-serif; font-size: 0.875rem;
+  color: var(--type-secondary); outline: none;
+  transition: border-color 150ms;
+}
+.nav-desktop-top .nav-search-input:focus { border-color: var(--brand-primary-base); }
+.nav-desktop-top .nav-search-input::placeholder { color: var(--gray-60); }
+.nav-desktop-top .nav-search-btn {
+  padding: 0 1.25rem; height: 44px;
+  background: var(--action-primary-base); border: none;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.375rem;
+  font-family: 'SmileyFace', Georgia, serif; font-weight: 700;
+  font-size: 0.875rem; color: #fff; white-space: nowrap;
+}
+.nav-desktop-top .nav-search-btn .ico { font-size: 1rem; }
+.nav-desktop-icons { display: flex; gap: 1.75rem; flex-shrink: 0; align-items: flex-start; }
 
 /* Nav icons (shared) */
 .nav-icon {
@@ -919,74 +1034,64 @@ White header with AO logo, icon navigation, search bar, and a green accent bar. 
   text-decoration: none; cursor: pointer; background: none; border: none;
   gap: 0.125rem;
 }
+.nav-icon:focus-visible {
+  outline: 3px solid var(--action-secondary-glow); outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
 .nav-icon-img { font-size: 1.75rem; color: var(--type-primary); }
 .nav-icon-label {
-  font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 400;
+  font-family: 'Inter', sans-serif; font-size: 0.6875rem; font-weight: 400;
   color: var(--type-primary); line-height: 1.25;
 }
 
-/* Badge (red notification dot) */
+/* Badge (red notification dot with count) */
 .nav-icon--badge::after {
   content: attr(data-count);
-  position: absolute; top: -4px; right: -4px;
+  position: absolute; top: -4px; right: -6px;
   min-width: 18px; height: 18px; padding: 0 4px;
   border-radius: 50%; background: #cf1a30; color: #fff;
   font-family: 'Inter', sans-serif; font-size: 0.6875rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
 }
 
-/* Desktop icon labels use SmileyFace */
+/* Desktop icon labels — Inter (not SmileyFace, to stay above 14px minimum) */
 @media (min-width: 991px) {
-  .nav-icon-label {
-    font-family: 'SmileyFace', Georgia, serif; font-weight: 400;
-    font-size: 0.8125rem;
-  }
+  .nav-icon-label { font-size: 0.8125rem; }
 }
 
 /* Logo */
 .nav-logo { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
 .nav-logo .ico { font-size: 3rem; color: var(--brand-primary-base); }
-.nav-logo--lg .ico { font-size: 4rem; }
-
-/* Search bar */
-.nav-search { display: flex; flex: 1; max-width: 560px; }
-.nav-search--mobile { padding: 0.5rem 1rem; background: #fff; }
-.nav-search-input {
-  flex: 1; padding: 0.625rem 1rem;
-  border: 1px solid var(--gray-40); border-right: none;
-  border-radius: 1.5rem 0 0 1.5rem;
-  font-family: 'Inter', sans-serif; font-size: 0.875rem;
-  color: var(--type-secondary); outline: none;
-  transition: border-color 150ms;
+.nav-logo:focus-visible {
+  outline: 3px solid var(--action-secondary-glow); outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
-.nav-search-input:focus { border-color: var(--brand-primary-base); }
-.nav-search-input::placeholder { color: var(--gray-60); }
-.nav-search-btn {
-  padding: 0.625rem 1.5rem; background: var(--brand-primary-base); border: none;
-  border-radius: 0 1.5rem 1.5rem 0; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-  font-family: 'SmileyFace', Georgia, serif; font-weight: 700;
-  font-size: 0.875rem; color: #fff; white-space: nowrap;
-}
-.nav-search-btn .ico { font-size: 1.125rem; }
-.nav-search--mobile .nav-search-input { border-radius: 1.5rem 0 0 1.5rem; }
-.nav-search--mobile .nav-search-btn { padding: 0.625rem 1.25rem; border-radius: 0 1.5rem 1.5rem 0; font-size: 0; }
-.nav-search--mobile .nav-search-btn .ico { font-size: 1.25rem; }
 
-/* Categories */
+/* Categories bar */
 .nav-categories {
-  display: flex; align-items: center; gap: 1.5rem; padding: 0.75rem 0;
-  border-top: 1px solid var(--gray-30);
+  display: flex; align-items: center; gap: 1.75rem;
+  padding: 0.625rem 2rem;
   font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 0.875rem;
 }
 .nav-categories a { color: var(--type-primary); text-decoration: none; white-space: nowrap; }
 .nav-categories a:hover { text-decoration: underline; }
 .nav-categories-deals { color: #cf1a30; }
-.nav-categories-promo { color: var(--brand-primary-base); }
+.nav-categories-promo { color: #cf1a30; }
 .nav-categories-help { margin-left: auto; }
 
 /* Checkout / Basket variant */
 .nav-checkout { justify-content: space-between; }
+.nav-checkout-center {
+  flex: 1; text-align: center;
+  font-family: 'Inter', sans-serif; line-height: 1.4;
+  display: none;
+}
+@media (min-width: 544px) {
+  .nav-checkout-center { display: block; }
+  .nav-checkout-icons .nav-checkout-help { display: none; }
+}
+.nav-checkout-phone { font-size: 0.8125rem; color: var(--type-primary); margin: 0; }
+.nav-checkout-sub { font-size: 0.75rem; color: var(--type-tertiary); margin: 2px 0 0; }
 .nav-checkout-icons { display: flex; gap: 1.5rem; }
 
 /* Green accent bar */
@@ -995,18 +1100,18 @@ White header with AO logo, icon navigation, search bar, and a green accent bar. 
 /* Proposition bar */
 .nav-proposition {
   background: var(--gray-10);
-  display: flex; align-items: center; justify-content: center; gap: 2.5rem;
-  padding: 0.5rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 2rem;
   border-top: 1px solid var(--gray-30);
 }
 .nav-proposition-item {
-  display: inline-flex; align-items: center; gap: 0.375rem;
-  font-family: 'Inter', sans-serif; font-size: 0.75rem; color: var(--type-tertiary);
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Inter', sans-serif; font-size: 0.875rem; color: var(--type-tertiary);
   white-space: nowrap;
 }
-.nav-proposition-item .ico { font-size: 0.875rem; }
+.nav-proposition-item .ico { font-size: 1.25rem; }
 
-/* Responsive */
+/* Responsive — show/hide mobile vs desktop */
 @media (max-width: 990px) {
   .nav-desktop { display: none; }
   .nav-proposition-item:not(:first-child) { display: none; }
@@ -1019,15 +1124,27 @@ White header with AO logo, icon navigation, search bar, and a green accent bar. 
 
 ### Rules
 
-- Mobile: Logo (top-left, large) + Menu icon + spacer + Sign In + Basket (with badge). Search bar as a separate full-width row below.
-- Desktop: Logo (left, 4rem) + Search bar (flexible width, max 560px, gray-40 border) + Track Order / Sign In / Basket icons right-aligned
-- Search button: green bg, "Let's Go!" text + search icon on desktop. Icon-only on mobile (font-size: 0 hides text).
-- Categories row: SmileyFace Bold 14px. "Deals" = red (#cf1a30), "Summer of Football" = brand-primary-base green. "Help & Advice" pushed right with `margin-left: auto`.
-- Green accent bar (4px, brand-primary-base) separates header from proposition bar
-- Basket icon has red notification badge via `.nav-icon--badge` + `data-count` attribute
-- Proposition bar: gray-10 bg, Inter 13px, each item prefixed with a Strata icon
-- Mobile proposition shows one rotating item; desktop shows all 5
-- Icon labels: Inter Regular 12px (mobile), SmileyFace Regular 13px (desktop)
+**Core Site Header:**
+- Mobile: Logo (top-left, 3rem) + Menu icon + spacer + Sign In + Basket (with badge). Search bar as a separate full-width row below.
+- Desktop: Logo (left, 3.5rem) + Search bar (flexible width, max 520px, gray-40 border, `var(--radius-md)` corners) + Track Order / Sign In / Basket icons right-aligned.
+- Search button: green `action-primary-base` bg, "Let's Go!" text + search icon on desktop. Icon-only on mobile.
+- Categories row: SmileyFace Bold 14px. "Deals" and promos = red `#cf1a30`. "Help & Advice" pushed right with `margin-left: auto`.
+- Green accent bar (4px, `brand-primary-base`) separates header from proposition bar.
+- Basket icon has red notification badge via `.nav-icon--badge` + `data-count` attribute.
+- Proposition bar: `gray-10` bg, Inter 14px, each item prefixed with a Strata icon. Mobile shows one item; desktop shows all 5 with `justify-content: space-between`.
+- Icon labels: Inter 11px (mobile), Inter 13px (desktop). Never SmileyFace — it would violate the 14px minimum.
+- All interactive elements have `:focus-visible` outlines using `action-secondary-glow`.
+- Header is `position: sticky; top: 0` with `z-index: 20`.
+
+**Checkout Header:**
+- Simplified: Logo (left) + phone info (center, hidden on mobile) + Help icon + Basket icon (right).
+- `.nav-checkout-center` contains phone number and hours. Hidden below 544px; the Help icon is shown instead.
+- At 544px+, center phone info is visible and the Help icon hides (redundant).
+- No search bar, no categories, no proposition bar — checkout should feel focused and distraction-free.
+- Green accent bar still present (brand continuity).
+
+**Basket Header:**
+- Same as checkout but adds an Account icon between Logo and Help.
 
 ---
 

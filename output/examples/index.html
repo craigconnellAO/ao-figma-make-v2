@@ -342,8 +342,9 @@
       border: none;
       background: none;
       border-radius: var(--radius-xs);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8125rem;
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.875rem;
       color: var(--type-secondary);
       cursor: pointer;
       text-align: left;
@@ -453,9 +454,9 @@
       background: none;
       border: none;
       color: var(--action-secondary-glow);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8125rem;
-      font-weight: 600;
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.875rem;
       cursor: pointer;
       text-decoration: underline;
     }
@@ -539,11 +540,11 @@
   <!-- Toolbar: filters + sort + view toggle -->
   <div class="toolbar">
     <div class="filter-chips" role="group" aria-label="Filter by category">
-      <button class="chip is-active" data-filter="all">All <span class="chip-count">15</span></button>
+      <button class="chip is-active" data-filter="all">All <span class="chip-count">17</span></button>
       <button class="chip" data-filter="page">Pages <span class="chip-count">6</span></button>
-      <button class="chip" data-filter="component">Components <span class="chip-count">3</span></button>
+      <button class="chip" data-filter="component">Components <span class="chip-count">4</span></button>
       <button class="chip" data-filter="token">Tokens <span class="chip-count">1</span></button>
-      <button class="chip" data-filter="pattern">Patterns <span class="chip-count">2</span></button>
+      <button class="chip" data-filter="pattern">Patterns <span class="chip-count">3</span></button>
       <button class="chip" data-filter="prototype">Prototypes <span class="chip-count">3</span></button>
       <button class="chip" data-filter="archived">Archived <span class="chip-count">0</span></button>
     </div>
@@ -744,6 +745,20 @@
       </div>
     </a>
 
+    <a href="allComponents.html" class="card" data-category="component" data-date="2026-06-21" data-title="All Components">
+      <div class="card-thumbnail"><iframe src="allComponents.html" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="card-body">
+        <div class="card-body-text">
+          <div class="card-title">All Components</div>
+          <div class="card-meta">
+            <span class="card-tag card-tag-component">Component</span>
+            <span class="card-filename">allComponents.html</span>
+            <span class="card-date">21 Jun 2026</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
     <a href="headerAndButtons.html" class="card" data-category="component" data-date="2026-06-15" data-title="Header &amp; Buttons">
       <div class="card-thumbnail"><iframe src="headerAndButtons.html" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
       <div class="card-body">
@@ -795,6 +810,20 @@
             <span class="card-tag card-tag-prototype">Prototype</span>
             <span class="card-filename">prototypes/login-flow.html</span>
             <span class="card-date">14 Jun 2026</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a href="uxIdeationReadme.html" class="card" data-category="pattern" data-date="2026-06-18" data-title="UX Ideation — Kiro Power">
+      <div class="card-thumbnail"><iframe src="uxIdeationReadme.html" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="card-body">
+        <div class="card-body-text">
+          <div class="card-title">UX Ideation — Kiro Power</div>
+          <div class="card-meta">
+            <span class="card-tag card-tag-pattern">Pattern</span>
+            <span class="card-filename">uxIdeationReadme.html</span>
+            <span class="card-date">18 Jun 2026</span>
           </div>
         </div>
       </div>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AO Checkout — Sign In or Join</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <!-- Strata Icons -->
+  <link rel="stylesheet" href="https://assets.ao.com/design-system/assets/icons/latest/strata-icons.css">
+
+  <style>
+    /* @font-face — SmileyFace */
+    @font-face {
+      font-family: 'SmileyFace-Headline';
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Headline.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Headline.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Regular.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Regular.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 700;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Bold.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Bold.woff') format('woff');
+    }
+
+    /* :root — Design Tokens */
+    :root {
+      --gray-10: #f8f9fa;  --gray-20: #f0f2f2;  --gray-30: #e2e7e8;
+      --gray-40: #d6dddf;  --gray-50: #c1c7c9;  --gray-60: #abb1b4;
+      --gray-70: #727677;  --gray-80: #595d5e;  --gray-90: #3f4344;  --gray-100: #212121;
+
+      --brand-primary-base: #12c35a;  --brand-primary-light: #befcc8;  --brand-primary-dark: #02422b;
+
+      --type-primary: #011f44;  --type-secondary: #212121;  --type-tertiary: #595d5e;
+      --shadow-overlay: #011630;
+
+      --action-primary-base: #00893e;  --action-primary-hover: #00560b;
+      --action-primary-focus: #00893e;  --action-primary-active: #003d00;
+      --action-primary-contrast: #ffffff;  --action-primary-glow: #12c35a;
+
+      --action-secondary-base: #0564c2;  --action-secondary-hover: #00318f;
+      --action-secondary-focus: #0564c2;  --action-secondary-active: #001876;
+      --action-secondary-contrast: #ffffff;  --action-secondary-glow: #40a1f8;
+
+      --action-light-base: #ffffff;  --action-light-contrast: #011f44;  --action-light-glow: #40a1f8;
+      --action-dark-base: #011f44;   --action-dark-contrast: #ffffff;   --action-dark-glow: #40a1f8;
+      --action-inactive-base: #727677;  --action-inactive-contrast: #ffffff;
+
+      --ui-core-base: #ffffff;       --ui-core-contrast: #212121;       --ui-core-accent: #d6dddf;
+      --ui-neutral-base: #f0f2f2;    --ui-neutral-contrast: #212121;    --ui-neutral-accent: #abb1b4;
+      --ui-highlight-base: #edf2ff;  --ui-highlight-contrast: #00318f;  --ui-highlight-accent: #00318f;
+      --ui-success-base: #f4fce3;    --ui-success-contrast: #02422b;    --ui-success-accent: #00893e;
+      --ui-warning-base: #fff4e6;    --ui-warning-contrast: #ad5a00;    --ui-warning-accent: #ff9e36;
+      --ui-error-base: #fff0f6;      --ui-error-contrast: #b50016;      --ui-error-accent: #b50016;
+      --ui-light-base: #ffffff;      --ui-light-contrast: #011f44;      --ui-light-accent: #ffffff;
+      --ui-dark-base: #011f44;       --ui-dark-contrast: #ffffff;       --ui-dark-accent: #011f44;
+
+      --radius-xs: 4px;  --radius-sm: 8px;  --radius-md: 16px;
+      --radius-xl: 24px; --radius-2xl: 40px;
+
+      --shadow:    0 1px 3px rgba(1,22,48,0.08), 0 1px 2px rgba(1,22,48,0.05);
+      --shadow-md: 0 4px 8px rgba(1,22,48,0.10), 0 2px 4px rgba(1,22,48,0.06);
+      --shadow-lg: 0 10px 28px rgba(1,22,48,0.13), 0 4px 8px rgba(1,22,48,0.07);
+      --shadow-xl: 0 20px 48px rgba(1,22,48,0.18), 0 8px 16px rgba(1,22,48,0.10);
+    }
+
+    /* CSS Reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background: var(--gray-10);
+      color: var(--type-secondary);
+      font-size: 1rem;
+      line-height: 1.625;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Layout */
+    .prototype-container {
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--gray-10);
+    }
+    .step-content {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Typography — matching Figma spec */
+    .t-display { font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1.5rem; line-height: 1.25; color: var(--type-primary); text-align: center; }
+    .t-title-lg { font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1.25rem; line-height: 1.25; color: var(--type-primary); }
+    .t-title { font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1.25rem; color: var(--type-primary); }
+    .t-body { font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.625rem; color: var(--type-secondary); letter-spacing: -0.19px; }
+    .t-body-sm { font-family: 'Inter', sans-serif; font-size: 0.875rem; line-height: 1.625; color: var(--type-secondary); }
+    .t-caption { font-family: 'Inter', sans-serif; font-size: 0.75rem; line-height: 1.625; color: #4c4c4c; }
+    .t-link { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem; line-height: 1.625; text-decoration: none; color: var(--action-secondary-base); cursor: pointer; }
+    .t-link:hover { text-decoration: underline; }
+
+    /* Card — white, 16px radius, 24px padding (matches Figma) */
+    .auth-card {
+      background: var(--ui-core-base);
+      border: 1px solid var(--gray-40);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Button — primary green (matches Figma btn-primary) */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 1.125rem 2rem; border-radius: var(--radius-sm);
+      font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1.25rem;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap; text-decoration: none;
+      transition: background 150ms, color 150ms, border-color 150ms, box-shadow 150ms;
+      width: 100%; min-height: 56px;
+    }
+    .btn:focus-visible { outline: 3px solid var(--action-secondary-glow); outline-offset: 2px; }
+    .btn-primary { background: var(--action-primary-base); color: var(--action-primary-contrast); border-color: var(--brand-primary-base); }
+    .btn-primary:hover { background: var(--action-primary-hover); border-color: var(--action-primary-hover); }
+    .btn-primary:active { background: var(--action-primary-active); border-color: var(--action-primary-active); }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: var(--shadow); }
+    }
+
+    /* Field / Input — matching Figma specs */
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field-label { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.625rem; color: var(--type-secondary); }
+    .field-label-required::after { content: '*'; color: var(--ui-error-accent); }
+    .field-input {
+      height: 48px; padding: 0 14px;
+      border: 1px solid var(--gray-50); border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif; font-size: 0.875rem; color: var(--type-secondary);
+      background: var(--ui-core-base); outline: none; width: 100%;
+      transition: border-color 150ms, box-shadow 150ms;
+    }
+    .field-input::placeholder { color: var(--type-secondary); }
+    .field-input:focus-visible { border-color: var(--action-secondary-base); box-shadow: 0 0 0 3px rgba(5,100,194,0.15); }
+    .field-input.is-error { border-color: var(--ui-error-accent); background: var(--ui-error-base); }
+    .field-msg { font-size: 0.8125rem; }
+    .field-msg.is-error { color: var(--ui-error-contrast); }
+
+    /* Progress bar — 2-step green bar (matches Figma) */
+    .step-progress {
+      height: 3px;
+      border-radius: var(--radius-2xl);
+      background: var(--gray-40);
+      position: relative;
+      overflow: hidden;
+    }
+    .step-progress__fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: var(--brand-primary-base);
+      border-radius: var(--radius-2xl);
+      transition: width 300ms ease-out;
+    }
+
+    /* OTP — 4-digit (matches Figma) */
+    .otp-group {
+      display: flex;
+      gap: 8px;
+    }
+    .otp-input {
+      width: 40px; height: 48px;
+      text-align: center;
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700; font-size: 1.25rem; line-height: 1.5625rem;
+      border: 1px solid var(--gray-50);
+      border-radius: var(--radius-sm);
+      background: var(--ui-core-base);
+      outline: none;
+      color: var(--type-primary);
+      transition: border-color 150ms, box-shadow 150ms;
+    }
+    .otp-input:focus-visible {
+      border-color: var(--action-secondary-base);
+      box-shadow: 0 0 0 3px rgba(5,100,194,0.15);
+    }
+    .otp-input.is-filled {
+      border-color: var(--brand-primary-base);
+    }
+
+    /* Accordion help items (matches Figma pattern) */
+    .help-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+    }
+    .help-item:focus-visible { outline: 3px solid var(--action-secondary-glow); outline-offset: 2px; border-radius: var(--radius-xs); }
+    .help-item__label {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25rem;
+      color: var(--type-primary);
+      flex: 1;
+    }
+    .help-item__chevron {
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--type-primary);
+      flex-shrink: 0;
+    }
+
+    /* Benefits list */
+    .benefits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .benefits-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.625rem;
+      color: var(--type-primary);
+    }
+    .benefits-list li .ico {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      color: var(--type-primary);
+    }
+
+    /* Privacy notice */
+    .privacy-notice {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .privacy-notice .ico { font-size: 1.5rem; flex-shrink: 0; color: var(--type-primary); }
+    .privacy-notice p { font-size: 0.75rem; line-height: 1.21875rem; color: #4c4c4c; }
+    .privacy-notice a { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.75rem; color: var(--action-secondary-base); text-decoration: none; }
+    .privacy-notice a:hover { text-decoration: underline; }
+
+    /* Confirmed state — success card */
+    .success-card {
+      background: var(--ui-core-base);
+      border: 1px solid var(--gray-40);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+    .success-card__video {
+      width: 100%;
+      aspect-ratio: 498/282;
+      background: var(--gray-20);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--type-tertiary);
+      font-size: 0.875rem;
+    }
+    .success-card__text { display: flex; flex-direction: column; gap: 16px; }
+
+    /* Checkout context — welcome back card for returning users */
+    .welcome-back-card {
+      background: var(--ui-success-base);
+      border: 1px solid var(--ui-success-accent);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .welcome-back-card__details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .welcome-back-card__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .welcome-back-card__label { font-size: 0.75rem; color: var(--type-tertiary); }
+    .welcome-back-card__value { font-size: 0.875rem; font-weight: 500; color: var(--type-primary); text-align: right; }
+
+    /* State panels */
+    .state-panel { display: none; }
+    .state-panel.is-active { display: flex; flex-direction: column; gap: 24px; }
+
+    /* Nav (simplified checkout nav) */
+    .nav-bar {
+      background: var(--ui-core-base);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo .ico { font-size: 2.4375rem; color: var(--brand-primary-base); }
+    .nav-logo:focus-visible { outline: 3px solid var(--action-secondary-glow); outline-offset: 2px; border-radius: var(--radius-sm); }
+    .nav-icons { display: flex; gap: 16px; align-items: center; }
+    .nav-icon { display: flex; flex-direction: column; align-items: center; gap: 0; text-decoration: none; background: none; border: none; cursor: pointer; }
+    .nav-icon:focus-visible { outline: 3px solid var(--action-secondary-glow); outline-offset: 2px; border-radius: var(--radius-sm); }
+    .nav-icon .ico { font-size: 1.75rem; color: var(--type-primary); }
+    .nav-icon span { font-family: 'Inter', sans-serif; font-size: 0.75rem; color: var(--type-primary); line-height: 1.21875rem; }
+
+    /* Visually hidden */
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Touch targets */
+    button, a { min-height: 44px; min-width: 44px; }
+  </style>
+</head>
+<body>
+  <div class="prototype-container">
+
+    <!-- Header (simplified — matching Figma HeaderUI) -->
+    <header data-aods="nav">
+      <nav class="nav-bar">
+        <a href="/" class="nav-logo" aria-label="AO Home">
+          <i class="ico ico-ao-logo" aria-hidden="true"></i>
+        </a>
+        <div class="nav-icons">
+          <a href="/account" class="nav-icon" aria-label="Account">
+            <i class="ico ico-account" aria-hidden="true"></i>
+            <span>Sign in</span>
+          </a>
+          <a href="/basket" class="nav-icon" aria-label="Basket">
+            <i class="ico ico-basket" aria-hidden="true"></i>
+            <span>Basket</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main content -->
+    <main class="step-content">
+
+      <!-- ============================================
+           STATE 1: "Sign in or join" — Email entry
+           Matches Figma node 4720:14207
+           ============================================ -->
+      <section id="state-email" class="state-panel is-active" aria-label="Sign in or create account">
+
+        <h1 class="t-display">Sign in or join</h1>
+
+        <!-- Email entry card -->
+        <div class="auth-card">
+          <p class="t-body">We'll check if you have an account. If not, we'll help you make one.</p>
+
+          <form id="form-email" novalidate>
+            <div class="field" data-aods="field">
+              <label class="field-label field-label-required" for="signin-email">Email address</label>
+              <input
+                type="email"
+                id="signin-email"
+                class="field-input"
+                placeholder="john.smith@email.com"
+                required
+                autocomplete="email"
+                aria-describedby="signin-email-msg"
+              >
+              <span id="signin-email-msg" class="field-msg is-error" hidden></span>
+            </div>
+
+            <div style="padding-top: 8px; padding-bottom: 8px;">
+              <button type="submit" class="btn btn-primary" data-aods="button">Continue</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Account holder perks card (matches Figma benefits section) -->
+        <div class="auth-card">
+          <h2 class="t-title-lg">Account holder perks</h2>
+          <ul class="benefits-list">
+            <li>
+              <i class="ico ico-gift" aria-hidden="true"></i>
+              <span>£10 off your first order</span>
+            </li>
+            <li>
+              <i class="ico ico-track" aria-hidden="true"></i>
+              <span>Track, amend, &amp; view orders</span>
+            </li>
+            <li>
+              <i class="ico ico-delivery" aria-hidden="true"></i>
+              <span>Change delivery dates</span>
+            </li>
+            <li>
+              <i class="ico ico-card" aria-hidden="true"></i>
+              <span>Enjoy speedier check outs</span>
+            </li>
+            <li>
+              <i class="ico ico-five-star-approved" aria-hidden="true"></i>
+              <span>See your Five Star membership prices &amp; benefits</span>
+            </li>
+            <li>
+              <i class="ico ico-finance" aria-hidden="true"></i>
+              <span>Manage your AO Finance account</span>
+            </li>
+            <li>
+              <span style="padding-left: 32px;">... and more!</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Privacy notice -->
+        <div class="privacy-notice">
+          <i class="ico ico-padlock" aria-hidden="true"></i>
+          <p>Your privacy and security are important to us. For more information on how we use your data read our <a href="https://ao.com/help-and-advice/Help-With-My-Product/Privacy-and-Security">privacy policy</a>.</p>
+        </div>
+
+      </section>
+
+      <!-- ============================================
+           STATE 2: "Verify your email" — 4-digit OTP
+           Matches Figma node 4720:14176
+           ============================================ -->
+      <section id="state-otp" class="state-panel" aria-label="Verify your email">
+
+        <div class="auth-card">
+          <!-- Step progress bar -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="step-progress">
+              <div class="step-progress__fill" id="otp-progress" style="width: 50%;"></div>
+            </div>
+
+            <div>
+              <p class="t-body-sm" style="margin-bottom: 4px;">Step 1 of 2</p>
+              <h1 class="t-title-lg">Verify your email</h1>
+            </div>
+          </div>
+
+          <!-- Code sent info -->
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <p class="t-body">We've sent a security code to:</p>
+            <p class="t-body">
+              <strong id="otp-email-display" style="color: var(--type-secondary);">jane.smith@email.com</strong>
+              <button type="button" id="btn-edit-email" class="t-link" style="margin-left: 12px; background: none; border: none; padding: 0; min-height: auto; min-width: auto;">Edit</button>
+            </p>
+          </div>
+
+          <!-- 4-digit OTP input -->
+          <form id="form-otp" novalidate>
+            <fieldset style="border: 0; padding: 0; margin: 0;">
+              <legend class="visually-hidden">Enter 4-digit security code</legend>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <label class="field-label">4-digit code</label>
+                <div class="otp-group" aria-label="Security code">
+                  <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 1" data-otp-idx="0">
+                  <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 2" data-otp-idx="1">
+                  <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 3" data-otp-idx="2">
+                  <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 4" data-otp-idx="3">
+                </div>
+                <p class="t-caption" id="otp-countdown"><strong id="otp-timer">4m 59s</strong> to enter code</p>
+                <p id="otp-error" class="field-msg is-error" hidden>That code didn't match. Check and try again.</p>
+              </div>
+
+              <!-- Resend link -->
+              <div style="margin-top: 16px;">
+                <button type="button" id="btn-resend" class="t-link" style="background: none; border: none; padding: 0; min-height: auto; min-width: auto;">Resend code</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <!-- Continue button -->
+          <div style="padding-top: 8px; padding-bottom: 8px;">
+            <button type="button" id="btn-verify" class="btn btn-primary" data-aods="button">Continue</button>
+          </div>
+
+          <!-- Help accordions (matching Figma) -->
+          <button type="button" class="help-item" aria-expanded="false">
+            <span class="help-item__label">I've not received my code</span>
+            <span class="help-item__chevron"><i class="ico ico-chevron-down" aria-hidden="true"></i></span>
+          </button>
+
+          <button type="button" class="help-item" aria-expanded="false">
+            <span class="help-item__label">I thought I already had an account</span>
+            <span class="help-item__chevron"><i class="ico ico-chevron-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+
+        <!-- Privacy notice -->
+        <div class="privacy-notice">
+          <i class="ico ico-padlock" aria-hidden="true"></i>
+          <p>Your privacy and security are important to us. For more information on how we use your data read our <a href="https://ao.com/help-and-advice/Help-With-My-Product/Privacy-and-Security">privacy policy</a>.</p>
+        </div>
+
+      </section>
+
+      <!-- ============================================
+           STATE 3: "You're in!" — Account confirmed
+           For NEW users: matches Figma node 4720:14179
+           ============================================ -->
+      <section id="state-created" class="state-panel" aria-label="Account created">
+
+        <div class="success-card">
+          <div class="success-card__video" aria-label="Welcome video placeholder">
+            <span>Welcome video</span>
+          </div>
+          <div class="success-card__text">
+            <h1 class="t-title-lg" id="success-name">Joe, you're in!</h1>
+            <p class="t-body">Your account is activated and you're signed in.</p>
+          </div>
+          <button type="button" id="btn-continue-new" class="btn btn-primary" data-aods="button">Continue to checkout</button>
+        </div>
+
+      </section>
+
+      <!-- ============================================
+           STATE 4: Returning user recognised — pre-filled details
+           (Checkout-specific: not in standalone login Figma but needed for integration)
+           ============================================ -->
+      <section id="state-returning" class="state-panel" aria-label="Welcome back">
+
+        <h1 class="t-display" style="text-align: left;">Welcome back, Sarah</h1>
+
+        <div class="welcome-back-card">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <i class="ico ico-tick-circle" aria-hidden="true" style="color: var(--ui-success-accent); font-size: 1.25rem;"></i>
+            <p class="t-body-sm" style="color: var(--ui-success-contrast);"><strong>Signed in.</strong> Your details are ready.</p>
+          </div>
+          <div class="welcome-back-card__details">
+            <div class="welcome-back-card__row">
+              <span class="welcome-back-card__label">Name</span>
+              <span class="welcome-back-card__value">Sarah Thompson</span>
+            </div>
+            <div class="welcome-back-card__row">
+              <span class="welcome-back-card__label">Email</span>
+              <span class="welcome-back-card__value">sarah.t@gmail.com</span>
+            </div>
+            <div class="welcome-back-card__row">
+              <span class="welcome-back-card__label">Mobile</span>
+              <span class="welcome-back-card__value">07912 345 689</span>
+            </div>
+            <div class="welcome-back-card__row">
+              <span class="welcome-back-card__label">Delivery address</span>
+              <span class="welcome-back-card__value">14 Maple Close, M14 5RQ</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-continue-returning" class="btn btn-primary" data-aods="button">Continue to payment</button>
+
+        <div style="text-align: center;">
+          <button type="button" id="btn-edit-details" class="t-link" style="background: none; border: none; padding: 0; min-height: auto; min-width: auto;">Edit my details</button>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- State Management Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ========================================
+      // Panel switcher
+      // ========================================
+      var panels = document.querySelectorAll('.state-panel');
+      function showPanel(id) {
+        panels.forEach(function (p) { p.classList.remove('is-active'); });
+        var target = document.getElementById(id);
+        if (target) {
+          target.classList.add('is-active');
+          // Scroll to top
+          window.scrollTo(0, 0);
+        }
+      }
+
+      // ========================================
+      // State 1 → Email form submission
+      // ========================================
+      var formEmail = document.getElementById('form-email');
+      var emailInput = document.getElementById('signin-email');
+      var emailMsg = document.getElementById('signin-email-msg');
+
+      // Mock: recognised returning customers
+      var RETURNING_EMAILS = ['sarah.t@gmail.com', 'sarah@ao.com'];
+      // Mock: known emails that need account creation
+      var NEW_EMAILS = ['jane.smith@email.com', 'joe@email.com'];
+
+      formEmail.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var value = emailInput.value.trim();
+
+        // Basic validation
+        if (!value || value.indexOf('@') < 1 || value.indexOf('.', value.indexOf('@')) < 0) {
+          emailInput.classList.add('is-error');
+          emailInput.setAttribute('aria-invalid', 'true');
+          emailMsg.textContent = 'Enter a valid email address, like name@example.com';
+          emailMsg.removeAttribute('hidden');
+          emailInput.focus();
+          return;
+        }
+
+        // Clear error
+        emailInput.classList.remove('is-error');
+        emailInput.removeAttribute('aria-invalid');
+        emailMsg.setAttribute('hidden', '');
+
+        // Update OTP screen with entered email
+        var otpEmailDisplay = document.getElementById('otp-email-display');
+        if (otpEmailDisplay) otpEmailDisplay.textContent = value;
+
+        // Store for later
+        window.__enteredEmail = value;
+        window.__isReturning = RETURNING_EMAILS.some(function (known) {
+          return value.toLowerCase() === known.toLowerCase();
+        });
+
+        // Always go to OTP verification (both new and returning)
+        showPanel('state-otp');
+        var firstOtp = document.querySelector('.otp-input[data-otp-idx="0"]');
+        if (firstOtp) setTimeout(function () { firstOtp.focus(); }, 100);
+        startOtpTimer();
+      });
+
+      // Clear error on input
+      emailInput.addEventListener('input', function () {
+        if (this.value.trim()) {
+          this.classList.remove('is-error');
+          this.removeAttribute('aria-invalid');
+          emailMsg.setAttribute('hidden', '');
+        }
+      });
+
+      // ========================================
+      // State 2 → OTP input handling (4 digits)
+      // ========================================
+      var otpInputs = document.querySelectorAll('.otp-input');
+      var otpError = document.getElementById('otp-error');
+      var CORRECT_CODE = '0906'; // Mock code matching Figma visual
+
+      otpInputs.forEach(function (input, idx) {
+        input.addEventListener('input', function () {
+          var val = this.value.replace(/\D/g, '');
+          this.value = val;
+
+          if (val) {
+            this.classList.add('is-filled');
+            if (idx < otpInputs.length - 1) {
+              otpInputs[idx + 1].focus();
+            }
+          } else {
+            this.classList.remove('is-filled');
+          }
+        });
+
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !this.value && idx > 0) {
+            otpInputs[idx - 1].focus();
+            otpInputs[idx - 1].value = '';
+            otpInputs[idx - 1].classList.remove('is-filled');
+          }
+        });
+
+        // Handle paste
+        input.addEventListener('paste', function (e) {
+          e.preventDefault();
+          var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+          if (pasted.length >= 4) {
+            for (var i = 0; i < 4; i++) {
+              otpInputs[i].value = pasted[i];
+              otpInputs[i].classList.add('is-filled');
+            }
+            otpInputs[3].focus();
+          }
+        });
+      });
+
+      // Verify button
+      document.getElementById('btn-verify').addEventListener('click', function () {
+        var code = '';
+        otpInputs.forEach(function (inp) { code += inp.value; });
+
+        if (code.length < 4) {
+          otpError.textContent = 'Enter all 4 digits of your security code.';
+          otpError.removeAttribute('hidden');
+          return;
+        }
+
+        if (code === CORRECT_CODE) {
+          otpError.setAttribute('hidden', '');
+          // Route based on user type
+          if (window.__isReturning) {
+            showPanel('state-returning');
+          } else {
+            // New user — show account created
+            var successName = document.getElementById('success-name');
+            if (successName) successName.textContent = "You're in!";
+            showPanel('state-created');
+          }
+        } else {
+          otpError.textContent = "That code didn't match. Check and try again.";
+          otpError.removeAttribute('hidden');
+          otpInputs.forEach(function (inp) {
+            inp.value = '';
+            inp.classList.remove('is-filled');
+          });
+          otpInputs[0].focus();
+        }
+      });
+
+      // OTP countdown timer (4m 59s as per Figma)
+      var timerEl = document.getElementById('otp-timer');
+      var timerInterval = null;
+      function startOtpTimer() {
+        var seconds = 299; // 4:59
+        if (timerInterval) clearInterval(timerInterval);
+        updateTimerDisplay(seconds);
+        timerInterval = setInterval(function () {
+          seconds--;
+          if (seconds <= 0) {
+            clearInterval(timerInterval);
+            timerEl.textContent = 'Expired';
+            return;
+          }
+          updateTimerDisplay(seconds);
+        }, 1000);
+      }
+      function updateTimerDisplay(seconds) {
+        var m = Math.floor(seconds / 60);
+        var s = seconds % 60;
+        timerEl.textContent = m + 'm ' + (s < 10 ? '0' : '') + s + 's';
+      }
+
+      // Resend button
+      document.getElementById('btn-resend').addEventListener('click', function () {
+        startOtpTimer();
+        otpError.setAttribute('hidden', '');
+        otpInputs.forEach(function (inp) {
+          inp.value = '';
+          inp.classList.remove('is-filled');
+        });
+        otpInputs[0].focus();
+      });
+
+      // Edit email button — go back to state 1
+      document.getElementById('btn-edit-email').addEventListener('click', function () {
+        if (timerInterval) clearInterval(timerInterval);
+        showPanel('state-email');
+        emailInput.focus();
+      });
+
+      // ========================================
+      // State 3 & 4 → Continue buttons
+      // ========================================
+      document.getElementById('btn-continue-new').addEventListener('click', function () {
+        alert('Continuing to checkout — new account flow complete!');
+      });
+
+      document.getElementById('btn-continue-returning').addEventListener('click', function () {
+        alert('Continuing to payment — returning customer flow complete!');
+      });
+
+      document.getElementById('btn-edit-details').addEventListener('click', function () {
+        alert('Would open editable form — demo only.');
+      });
+
+    })();
+  </script>
+</body>
+</html>

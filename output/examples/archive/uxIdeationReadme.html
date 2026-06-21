@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UX Ideation — Kiro Power</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://assets.ao.com/design-system/assets/icons/latest/strata-icons.css">
+  <style>
+    @font-face {
+      font-family: 'SmileyFace-Headline';
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Headline.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Headline.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 100;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Light.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Light.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Regular.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Regular.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 500;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Medium.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Medium.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 700;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Bold.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Bold.woff') format('woff');
+    }
+
+    :root {
+      /* Neutrals */
+      --gray-10: #f8f9fa;  --gray-20: #f0f2f2;  --gray-30: #e2e7e8;
+      --gray-40: #d6dddf;  --gray-50: #c1c7c9;  --gray-60: #abb1b4;
+      --gray-70: #727677;  --gray-80: #595d5e;  --gray-90: #3f4344;  --gray-100: #212121;
+
+      /* Brand green */
+      --brand-primary-base: #12c35a;  --brand-primary-light: #befcc8;  --brand-primary-dark: #02422b;
+
+      /* Typography */
+      --type-primary: #011f44;  --type-secondary: #212121;  --type-tertiary: #595d5e;
+      --shadow-overlay: #011630;
+
+      /* Action — primary (green) */
+      --action-primary-base: #00893e;  --action-primary-hover: #00560b;
+      --action-primary-focus: #00893e;  --action-primary-active: #003d00;
+      --action-primary-contrast: #ffffff;  --action-primary-glow: #12c35a;
+
+      /* Action — secondary (blue) */
+      --action-secondary-base: #0564c2;  --action-secondary-hover: #00318f;
+      --action-secondary-focus: #0564c2;  --action-secondary-active: #001876;
+      --action-secondary-contrast: #ffffff;  --action-secondary-glow: #40a1f8;
+
+      /* Action — light / dark / inactive */
+      --action-light-base: #ffffff;  --action-light-contrast: #011f44;  --action-light-glow: #40a1f8;
+      --action-dark-base: #011f44;   --action-dark-contrast: #ffffff;   --action-dark-glow: #40a1f8;
+      --action-inactive-base: #727677;  --action-inactive-contrast: #ffffff;
+
+      /* UI surface groups */
+      --ui-core-base: #ffffff;       --ui-core-contrast: #212121;       --ui-core-accent: #d6dddf;
+      --ui-neutral-base: #f0f2f2;    --ui-neutral-contrast: #212121;    --ui-neutral-accent: #abb1b4;
+      --ui-highlight-base: #edf2ff;  --ui-highlight-contrast: #00318f;  --ui-highlight-accent: #00318f;
+      --ui-success-base: #f4fce3;    --ui-success-contrast: #02422b;    --ui-success-accent: #00893e;
+      --ui-warning-base: #fff4e6;    --ui-warning-contrast: #ad5a00;    --ui-warning-accent: #ff9e36;
+      --ui-error-base: #fff0f6;      --ui-error-contrast: #b50016;      --ui-error-accent: #b50016;
+      --ui-light-base: #ffffff;      --ui-light-contrast: #011f44;      --ui-light-accent: #ffffff;
+      --ui-dark-base: #011f44;       --ui-dark-contrast: #ffffff;       --ui-dark-accent: #011f44;
+
+      /* Radius */
+      --radius-xs: 4px;  --radius-sm: 8px;  --radius-md: 16px;
+      --radius-xl: 24px; --radius-2xl: 40px;
+
+      /* Shadow */
+      --shadow:    0 1px 3px rgba(1,22,48,0.08), 0 1px 2px rgba(1,22,48,0.05);
+      --shadow-md: 0 4px 8px rgba(1,22,48,0.10), 0 2px 4px rgba(1,22,48,0.06);
+      --shadow-lg: 0 10px 28px rgba(1,22,48,0.13), 0 4px 8px rgba(1,22,48,0.07);
+      --shadow-xl: 0 20px 48px rgba(1,22,48,0.18), 0 8px 16px rgba(1,22,48,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background: var(--gray-10);
+      color: var(--type-secondary);
+      font-size: 1rem;
+      line-height: 1.625;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Typography */
+    .t-display-headline { font-family: 'SmileyFace-Headline', Georgia, serif; font-size: 2.5rem; line-height: 1.0; color: var(--type-primary); text-wrap: balance; }
+    .t-display-lg { font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 2rem; line-height: 1.25; color: var(--type-primary); text-wrap: balance; }
+    .t-display { font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1.5rem; line-height: 1.25; color: var(--type-primary); text-wrap: balance; }
+    .t-title-lg { font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1.25rem; line-height: 1.25; color: var(--type-primary); text-wrap: balance; }
+    .t-title { font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1.25; color: var(--type-primary); }
+    .t-title-sm { font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 0.875rem; line-height: 1.25; color: var(--type-primary); }
+    .t-cta { font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1.25; }
+    .t-body { font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.625; }
+    .t-body-sm { font-family: 'Inter', sans-serif; font-size: 0.875rem; line-height: 1.625; }
+    .t-caption { font-family: 'Inter', sans-serif; font-size: 0.75rem; line-height: 1.625; color: var(--type-tertiary); }
+
+    /* Layout */
+    .page-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0.5rem;
+    }
+    @media (min-width: 544px) { .page-container { padding: 1rem; } }
+    @media (min-width: 768px) { .page-container { padding: 2rem; } }
+
+    /* Header */
+    .page-header {
+      background: var(--type-primary);
+      padding: 2rem 1.5rem;
+      margin-bottom: 3rem;
+    }
+    @media (min-width: 768px) { .page-header { padding: 3rem 2rem; } }
+    .page-header h1 {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: var(--brand-primary-base);
+      margin-bottom: 0.5rem;
+      text-wrap: balance;
+      letter-spacing: 0.01em;
+    }
+    @media (min-width: 768px) { .page-header h1 { font-size: 2.5rem; } }
+    .page-header p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+      line-height: 1.625;
+      max-width: 65ch;
+      letter-spacing: 0.01em;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 3rem;
+    }
+    .section-title {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--type-primary);
+      margin-bottom: 1rem;
+      text-wrap: balance;
+    }
+    .section-intro {
+      max-width: 65ch;
+      margin-bottom: 1.5rem;
+      color: var(--type-secondary);
+    }
+
+    /* Feature cards */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 544px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 990px) { .feature-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+    .feature-card {
+      background: var(--ui-core-base);
+      border: 1px solid var(--gray-40);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .feature-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+    }
+    .feature-card__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+    .feature-card__icon--ideas { background: var(--ui-highlight-base); color: var(--ui-highlight-contrast); }
+    .feature-card__icon--critique { background: var(--ui-warning-base); color: var(--ui-warning-contrast); }
+    .feature-card__icon--score { background: var(--ui-success-base); color: var(--ui-success-contrast); }
+    .feature-card__icon--improve { background: var(--brand-primary-light); color: var(--brand-primary-dark); }
+    .feature-card__icon--compare { background: var(--ui-neutral-base); color: var(--gray-90); }
+
+    .feature-card__title {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: var(--type-primary);
+      margin-bottom: 0.5rem;
+    }
+    .feature-card__desc {
+      font-size: 0.875rem;
+      line-height: 1.625;
+      color: var(--type-tertiary);
+    }
+
+    /* Code blocks */
+    .code-block {
+      background: var(--ui-dark-base);
+      color: var(--ui-dark-contrast);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+      letter-spacing: 0.01em;
+    }
+    .code-block code {
+      color: inherit;
+    }
+    .code-keyword { color: var(--action-secondary-glow); }
+    .code-string { color: var(--brand-primary-base); }
+    .code-comment { color: var(--gray-60); }
+
+    /* Usage table */
+    .usage-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+    }
+    .usage-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--type-primary);
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid var(--gray-40);
+      background: var(--gray-20);
+    }
+    .usage-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--gray-30);
+      vertical-align: top;
+    }
+    .usage-table tr:last-child td { border-bottom: none; }
+
+    /* Tag */
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-xs);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .tag--do {
+      background: var(--ui-success-base);
+      color: var(--ui-success-contrast);
+    }
+    .tag--dont {
+      background: var(--ui-error-base);
+      color: var(--ui-error-contrast);
+    }
+
+    /* Lists */
+    .content-list {
+      list-style: none;
+      padding: 0;
+    }
+    .content-list li {
+      position: relative;
+      padding: 0.5rem 0 0.5rem 1.5rem;
+      line-height: 1.625;
+    }
+    .content-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 1rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-primary-base);
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--gray-30);
+      margin: 2.5rem 0;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--type-tertiary);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--gray-30);
+      margin-top: 3rem;
+    }
+
+    /* Do / Don't grid */
+    .do-dont-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 544px) { .do-dont-grid { grid-template-columns: 1fr 1fr; } }
+
+    .do-dont-card {
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      border: 1px solid var(--gray-30);
+    }
+    .do-dont-card--do {
+      background: var(--ui-success-base);
+      border-color: var(--ui-success-accent);
+    }
+    .do-dont-card--dont {
+      background: var(--ui-error-base);
+      border-color: var(--ui-error-accent);
+    }
+    .do-dont-card__heading {
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .do-dont-card--do .do-dont-card__heading { color: var(--ui-success-contrast); }
+    .do-dont-card--dont .do-dont-card__heading { color: var(--ui-error-contrast); }
+    .do-dont-card ul {
+      list-style: none;
+      padding: 0;
+      font-size: 0.875rem;
+      line-height: 1.75;
+    }
+    .do-dont-card--do ul { color: var(--ui-success-contrast); }
+    .do-dont-card--dont ul { color: var(--ui-error-contrast); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1>UX Ideation</h1>
+    <p>A structured thinking partner for improving designs. Explore options, spot issues, score usability, and improve step by step.</p>
+  </header>
+
+  <div class="page-container">
+
+    <!-- What it can do -->
+    <section class="section">
+      <h2 class="section-title">What it can do</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-card__icon feature-card__icon--ideas" aria-hidden="true">
+            <i class="si si-lightbulb" aria-hidden="true"></i>
+          </div>
+          <h3 class="feature-card__title">Generate ideas</h3>
+          <p class="feature-card__desc">Give it a design problem and it suggests ways to improve something specific on a screen.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon feature-card__icon--critique" aria-hidden="true">
+            <i class="si si-search" aria-hidden="true"></i>
+          </div>
+          <h3 class="feature-card__title">Critique your design</h3>
+          <p class="feature-card__desc">Reviews your design and highlights where people might get confused or stuck.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon feature-card__icon--score" aria-hidden="true">
+            <i class="si si-check-circle" aria-hidden="true"></i>
+          </div>
+          <h3 class="feature-card__title">Score usability</h3>
+          <p class="feature-card__desc">A clear score showing how strong the experience is, with breakdowns by area.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon feature-card__icon--improve" aria-hidden="true">
+            <i class="si si-arrow-up" aria-hidden="true"></i>
+          </div>
+          <h3 class="feature-card__title">Improve weak areas</h3>
+          <p class="feature-card__desc">Focuses on what matters most and generates a stronger version targeting key issues.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card__icon feature-card__icon--compare" aria-hidden="true">
+            <i class="si si-swap" aria-hidden="true"></i>
+          </div>
+          <h3 class="feature-card__title">Compare versions</h3>
+          <p class="feature-card__desc">Compare two design ideas side by side and see which performs better.</p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- How to use it -->
+    <section class="section">
+      <h2 class="section-title">How to use it</h2>
+      <p class="section-intro">Run the ideate command and provide context about what you're working on. The more specific you are, the better the output.</p>
+
+      <div class="code-block"><code><span class="code-keyword">kiro</span> ideate \
+  <span class="code-keyword">--intent</span> <span class="code-string">"reduce confusion"</span> \
+  <span class="code-keyword">--goal</span> <span class="code-string">"increase completion"</span> \
+  <span class="code-keyword">--user</span> <span class="code-string">"new user"</span> \
+  <span class="code-keyword">--context</span> <span class="code-string">"form screen"</span> \
+  <span class="code-keyword">--frame</span> <span class="code-string">"cta section"</span> \
+  <span class="code-keyword">--problem</span> <span class="code-string">"users hesitate before continuing"</span></code></div>
+
+      <table class="usage-table">
+        <thead>
+          <tr>
+            <th scope="col">Parameter</th>
+            <th scope="col">What to provide</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--intent</code></td><td>What you are trying to improve</td></tr>
+          <tr><td><code>--goal</code></td><td>The outcome you want</td></tr>
+          <tr><td><code>--user</code></td><td>Who the user is</td></tr>
+          <tr><td><code>--context</code></td><td>Where this sits in the product</td></tr>
+          <tr><td><code>--frame</code></td><td>Which part of the screen to focus on</td></tr>
+          <tr><td><code>--problem</code></td><td>The specific issue you've observed</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Explore mode -->
+    <section class="section">
+      <h2 class="section-title">Explore different approaches</h2>
+      <p class="section-intro">When you feel stuck and want genuinely different directions (not just variations of the same idea), use explore mode.</p>
+      <div class="code-block"><code><span class="code-keyword">kiro</span> ideate <span class="code-keyword">--mode</span> <span class="code-string">explore</span></code></div>
+      <p class="t-body-sm" style="color: var(--type-tertiary); max-width: 65ch;">This explores different interaction patterns rather than iterating within one approach.</p>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Compare -->
+    <section class="section">
+      <h2 class="section-title">Compare two ideas</h2>
+      <p class="section-intro">Save outputs as JSON, then compare them to see which version is stronger and where it improved.</p>
+      <div class="code-block"><code><span class="code-comment"># Save two versions</span>
+<span class="code-keyword">kiro</span> ideate <span class="code-keyword">--format</span> <span class="code-string">json</span> > v1.json
+<span class="code-keyword">kiro</span> ideate <span class="code-keyword">--format</span> <span class="code-string">json</span> > v2.json
+
+<span class="code-comment"># Compare them</span>
+<span class="code-keyword">kiro</span> compare v1.json v2.json</code></div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- When to use / not use -->
+    <section class="section">
+      <h2 class="section-title">When to use it</h2>
+      <div class="do-dont-grid">
+        <div class="do-dont-card do-dont-card--do">
+          <p class="do-dont-card__heading">Use when</p>
+          <ul>
+            <li>You're stuck on a design</li>
+            <li>You want fresh ideas</li>
+            <li>You need a quick critique</li>
+            <li>You want to validate improvements</li>
+          </ul>
+        </div>
+        <div class="do-dont-card do-dont-card--dont">
+          <p class="do-dont-card__heading">Don't rely on it for</p>
+          <ul>
+            <li>Final visual polish</li>
+            <li>Brand decisions</li>
+            <li>Complex product strategy</li>
+          </ul>
+        </div>
+      </div>
+      <p class="t-body-sm" style="color: var(--type-tertiary); max-width: 65ch;">Use it as a thinking partner, not a replacement for judgement.</p>
+    </section>
+
+  </div>
+
+  <footer class="page-footer">
+    <p>UX Ideation — Kiro Power</p>
+  </footer>
+
+</body>
+</html>
