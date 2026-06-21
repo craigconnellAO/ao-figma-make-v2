@@ -13,8 +13,30 @@ Patterns covered:
 7. [Order confirmation](#7--order-confirmation)
 8. [Category / product listing](#8--category--product-listing)
 9. [Account dashboard](#9--account-dashboard)
+10. [Checkout flow](#10--checkout-flow)
 
 All patterns assume the `:root` block from `tokens.md` and the typography setup from `typography.md` are present.
+
+---
+
+## Header Selection Guide
+
+Every page starts with a header. Use the blueprint from `kit/components.md` §14 — never invent a custom header.
+
+| Page type | Header variant | Notes |
+|---|---|---|
+| Homepage, PDP, category listing, search results | **Core Site Header** | Full mobile + desktop with search, categories, proposition bar |
+| Account dashboard, order history, saved items | **Core Site Header** | Same as above |
+| Sign in, registration | **Core Site Header** | User needs access to search/navigation |
+| Checkout (delivery, contact, payment) | **Checkout Header** | Simplified — logo + phone info + basket. No search, no categories. |
+| Order confirmation | **Checkout Header** | Keep the focused, distraction-free feel post-purchase |
+| Basket page | **Basket Header** | Like checkout but adds Account icon |
+
+**Key rules:**
+- The checkout header exists to reduce distractions — don't add search or categories back.
+- The core header has both mobile and desktop variants in the same `<header>` element; CSS handles responsive show/hide at 991px.
+- Always include the green accent bar (`.nav-accent`) on both variants.
+- Sticky positioning (`position: sticky; top: 0; z-index: 20`) on all variants.
 
 ---
 
@@ -146,9 +168,12 @@ Two-column on desktop (image pane + details), single-column on mobile. Specs and
     <button class="btn btn-primary btn-lg btn-full" data-aods="button">Add to basket</button>
     <button class="btn btn-secondary btn-full" data-aods="button">Save to wishlist</button>
 
-    <div class="notice notice-highlight" role="note" data-aods="notice">
+    <div class="notice notice-info" role="note" data-aods="notice">
       <i class="ico ico-info notice-icon" aria-hidden="true"></i>
-      <div><strong>Professional installation available.</strong> Add fitting for £69.</div>
+      <div class="notice-content">
+        <strong class="notice-title">Professional installation available.</strong>
+        <span class="notice-body">Add fitting for £69.</span>
+      </div>
     </div>
   </div>
 </section>
@@ -244,7 +269,9 @@ Two-column on desktop (line items + order summary card). Summary card is `card-r
 
     <div class="notice notice-success" role="status" data-aods="notice" style="margin-top: 1rem;">
       <i class="ico ico-tick-circle notice-icon" aria-hidden="true"></i>
-      You've qualified for free delivery.
+      <div class="notice-content">
+        <strong class="notice-title">You've qualified for free delivery.</strong>
+      </div>
     </div>
   </aside>
 </section>
@@ -528,3 +555,346 @@ Two-column desktop layout: main content (orders, 2/3) + sidebar quick links (1/3
 ```
 
 **Rules:** personalised greeting uses SmileyFace Bold at 1.75rem (below `t-display` but above `t-title-lg`). Order rows are **not** cards — they're divider-separated rows inside a single card. One primary CTA per order maximum ("Track order" or "Buy again"). The sidebar uses `t-link-sm` chevron rows, not buttons.
+
+
+---
+
+## 10 · Checkout flow
+
+The checkout is a multi-step, single-task flow: Delivery → Contact → Payment. Uses the **Checkout Header** (simplified, distraction-free). Two-column grid on desktop (main + order summary sidebar), single-column on mobile.
+
+### Layout
+
+```html
+<main class="checkout-grid">
+  <div class="checkout-main">
+    <!-- Step panels live here -->
+  </div>
+  <aside class="checkout-sidebar">
+    <div class="checkout-sidebar__inner card card-raised" data-aods="card">
+      <!-- Order summary -->
+    </div>
+  </aside>
+</main>
+```
+
+```css
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.checkout-main { min-width: 0; }
+.checkout-sidebar { min-width: 0; }
+
+@media (min-width: 900px) {
+  .checkout-grid {
+    grid-template-columns: 3fr 2fr;
+    gap: 40px;
+    padding: 40px 32px;
+  }
+  .checkout-sidebar {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+  }
+}
+```
+
+### Step Navigator (chevron tabs)
+
+A 3-step chevron bar using `clip-path` polygons. Active step is blue; completed steps are light-blue with clickable navigation; future steps are greyed out and disabled.
+
+```html
+<nav class="steps" role="tablist" aria-label="Checkout steps">
+  <button class="steps__tab steps__tab--completed" role="tab" aria-selected="false">
+    <span class="steps__tab-label">Delivery</span>
+  </button>
+  <button class="steps__tab" role="tab" aria-selected="true" aria-current="step">
+    <span class="steps__tab-label">Contact</span>
+  </button>
+  <button class="steps__tab" role="tab" aria-selected="false">
+    <span class="steps__tab-label">Payment</span>
+  </button>
+</nav>
+```
+
+```css
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 16px;
+  background-color: var(--ui-core-base);
+}
+
+.steps__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px 12px 28px;
+  max-height: 24px;
+  border: none;
+  background-color: var(--gray-20);
+  font-family: 'SmileyFace', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  color: var(--type-tertiary);
+  cursor: not-allowed;
+  text-decoration: none;
+  white-space: nowrap;
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%, 14px 50%);
+}
+
+.steps__tab[aria-selected="true"] {
+  background-color: var(--action-secondary-base);
+  color: var(--action-secondary-contrast);
+  cursor: pointer;
+}
+
+.steps__tab--completed {
+  background-color: var(--ui-highlight-base);
+  color: var(--action-secondary-base);
+  font-weight: 700;
+  cursor: pointer;
+}
+```
+
+### Delivery Calendar (day pills + time slots)
+
+A horizontal scrollable row of day pills, each showing day name, date, and price. Navigation arrow on the right. Below it, stacked time-slot radio cards.
+
+```html
+<fieldset data-aods="radio-button-group" style="border:0; padding:0; margin:0;">
+  <legend class="visually-hidden">Choose your delivery day</legend>
+  <div class="delivery-day-row">
+    <div class="delivery-pills">
+      <label class="toggle-item" data-aods="radio-button">
+        <input type="radio" name="delivery-day" value="thu" checked>
+        <div class="toggle-item-body">
+          <strong class="toggle-item-line">Thu</strong>
+          <span class="toggle-item-line toggle-item-sub">22nd May</span>
+          <strong class="toggle-item-line delivery-price">FREE</strong>
+        </div>
+      </label>
+      <!-- more day pills -->
+    </div>
+    <button class="delivery-nav-btn" aria-label="Next days">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</fieldset>
+```
+
+```css
+.delivery-day-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+.delivery-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.delivery-pills::-webkit-scrollbar { display: none; }
+.delivery-pills .toggle-item {
+  flex: 1 0 0;
+  min-width: 5.5rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-sm);
+  scroll-snap-align: start;
+}
+.delivery-pills .toggle-item input { position: absolute; opacity: 0; width: 0; height: 0; }
+.delivery-pills .toggle-item-body { align-items: center; }
+.delivery-price {
+  font-size: 0.875rem;
+  color: var(--type-primary);
+  font-family: 'SmileyFace', Georgia, serif;
+  font-weight: 700;
+}
+.delivery-nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 2.5rem; flex-shrink: 0;
+  background: var(--ui-highlight-base);
+  border: 1px solid var(--action-secondary-base);
+  border-radius: var(--radius-sm);
+  color: var(--action-secondary-base);
+  cursor: pointer;
+  transition: background 150ms;
+}
+.delivery-nav-btn:hover { background: var(--action-secondary-base); color: #fff; }
+.delivery-nav-btn:focus-visible { outline: 3px solid var(--action-secondary-glow); outline-offset: 2px; }
+```
+
+### Order Summary (sidebar)
+
+Product card grid + line items + total. Used in checkout and basket sidebars.
+
+```html
+<div class="summary-product">
+  <img class="summary-product__image" src="…" alt="Product name" width="56" height="56">
+  <div class="summary-product__details">
+    <span class="summary-product__name">Product full title</span>
+    <span class="summary-product__qty">Quantity: 1</span>
+  </div>
+  <span class="summary-product__price">£589.00</span>
+</div>
+
+<div class="summary-lines">
+  <div class="summary-line">
+    <span class="summary-line__label">Delivery</span>
+    <span class="summary-line__value">FREE</span>
+  </div>
+  <div class="summary-line summary-line--total">
+    <span class="summary-line__label">Total</span>
+    <span class="summary-line__value">£1,153.00</span>
+  </div>
+</div>
+```
+
+```css
+.summary-product {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+.summary-product__image {
+  width: 56px; height: 56px; flex-shrink: 0;
+  border-radius: var(--radius-xs);
+  object-fit: contain;
+  background: var(--gray-10);
+}
+.summary-product__details {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.summary-product__name {
+  font-family: 'Inter', sans-serif; font-weight: 400;
+  font-size: 0.875rem; line-height: 1.4; color: var(--type-primary);
+}
+.summary-product__price {
+  font-family: 'Inter', sans-serif; font-weight: 700;
+  font-size: 0.875rem; color: var(--type-primary);
+  font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap;
+}
+.summary-product__qty {
+  font-family: 'Inter', sans-serif; font-size: 0.75rem;
+  color: var(--type-tertiary); line-height: 1.625;
+}
+
+.summary-lines {
+  display: flex; flex-direction: column; gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-30);
+}
+.summary-line {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: 'Inter', sans-serif; font-size: 0.75rem;
+  line-height: 1.625; color: var(--type-secondary);
+}
+.summary-line__value {
+  font-variant-numeric: tabular-nums; font-weight: 400; text-align: right;
+}
+.summary-line--total {
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-30);
+}
+.summary-line--total .summary-line__label,
+.summary-line--total .summary-line__value {
+  font-family: 'SmileyFace', Georgia, serif;
+  font-weight: 700; font-size: 1.25rem;
+  line-height: 1.25; color: var(--type-primary);
+}
+```
+
+### Bottom Sheet Modal
+
+A modal that slides up from the bottom on mobile and centres on desktop. Includes scrim backdrop, focus trap, and respects `prefers-reduced-motion`.
+
+```html
+<div class="bottom-sheet-scrim" id="bottom-sheet-scrim"></div>
+<div class="bottom-sheet" id="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="bottom-sheet-heading">
+  <h2 id="bottom-sheet-heading" class="t-title-lg" style="text-align: center; text-wrap: balance;">Modal heading</h2>
+  <p class="t-body" style="margin: 16px 0 24px; text-align: center;">Supporting message</p>
+  <button class="btn btn-primary btn-full" data-aods="button">Primary action</button>
+  <a href="#" class="t-link" style="display:block; text-align:center; margin-top:16px;">Secondary action</a>
+</div>
+```
+
+```css
+.bottom-sheet-scrim {
+  position: fixed; inset: 0;
+  background: rgba(1, 22, 48, 0.5);
+  z-index: 100; display: none;
+}
+.bottom-sheet-scrim.is-open { display: block; }
+
+.bottom-sheet {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--ui-core-base);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  padding: 32px 24px; z-index: 101;
+  transform: translateY(100%);
+  max-height: 80vh; overflow-y: auto;
+  pointer-events: none;
+}
+.bottom-sheet.is-open {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bottom-sheet { transition: transform 300ms ease-out; }
+}
+
+@media (min-width: 900px) {
+  .bottom-sheet {
+    max-width: 480px;
+    top: 50%; bottom: auto; left: 50%;
+    transform: translate(-50%, calc(-50% + 24px));
+    opacity: 0;
+    border-radius: var(--radius-md);
+    max-height: calc(100vh - 48px);
+  }
+  .bottom-sheet.is-open {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bottom-sheet { transition: transform 200ms ease-out, opacity 200ms ease-out; }
+  }
+}
+```
+
+**Rules:**
+- Scrim uses `shadow-overlay` derived colour at 50% opacity.
+- Focus trap required — `Escape` key closes the modal.
+- Return focus to the triggering element on close.
+- One primary CTA maximum. Secondary action uses `t-link` (not a button).
+- On desktop, centres vertically and horizontally with max-width 480px.
+
+---
+
+## Checkout flow rules
+
+- **One step visible at a time.** Use `display: none` / `display: block` toggling via `.step-panel.is-active`.
+- **Step tabs are navigable** — completed steps can be clicked to go back. Future steps are disabled.
+- **Sidebar is sticky** on desktop (900px+) at `top: 80px` to account for the fixed header.
+- **Order summary updates live** — delivery cost and Five Star membership toggle reflect in real-time.
+- **Five Star upsell** appears after address confirmation. If declined, a bottom-sheet modal reminds the user before advancing.
+- **Payment method selector** uses the toggle-item pattern with custom content (logos, finance details). Only one method can be selected at a time.
+- **Form validation** uses the kit's standard field error pattern: `is-error` class + `aria-invalid="true"` + descriptive error message via `aria-describedby`.

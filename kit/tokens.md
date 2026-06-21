@@ -256,6 +256,11 @@ Focus ring: `0 0 0 4px var(--action-secondary-glow)` applied to all interactive 
   --ui-light-base: #ffffff;      --ui-light-contrast: #011f44;      --ui-light-accent: #ffffff;
   --ui-dark-base: #011f44;       --ui-dark-contrast: #ffffff;       --ui-dark-accent: #011f44;
 
+  /* Notice component surfaces (more saturated than generic ui-* surfaces) */
+  --notice-warning-bg: #ffe3c2;
+  --notice-success-bg: #befcc8;
+  --notice-error-bg: #ffd8d2;
+
   /* Food palette — decorative only */
   --palette-bread: #ffe3c2;  --palette-toast: #ffa878;  --palette-jam: #422439;
   --palette-simmer: #ffd8d2; --palette-heat: #f96155;   --palette-burn: #60222f;

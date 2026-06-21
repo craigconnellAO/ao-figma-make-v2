@@ -1,5 +1,68 @@
 # Changelog
 
+## v2.5.1 — 2026-06-18
+
+Header/Nav component fully documented from working prototypes.
+
+### Nav blueprint overhaul
+
+- **Core Site Header** — blueprint extracted from `output/examples/headerAndButtons.html`. Corrects the desktop layout structure (`.nav-desktop-top` not `.nav-desktop-right`), search bar border-radius (`var(--radius-md)` not pill), icon labels (Inter not SmileyFace — avoids 14px minimum violation), and promo link colour (`#cf1a30` not brand-primary-base).
+- **Checkout Header** — blueprint extracted from `output/prototypes/checkout-flow.html`. Now documents the center phone/hours block with responsive show/hide behaviour (hidden on mobile, visible from 544px+; Help icon inverse visibility).
+- **Header Selection Guide** added to `kit/patterns.md` — table mapping every page type to its correct header variant (Core / Checkout / Basket).
+- **Basket Header** variant retained with explicit documentation that it adds Account icon vs checkout.
+
+### Remaining gaps resolved
+
+- ~~Header/Nav — full viewport variant extraction~~ — **Done.** Both variants fully documented with working CSS and responsive rules.
+
+---
+
+## v2.5.0 — 2026-06-18
+
+Typography scale cascade verification — the last deferred item before v3.
+
+### Typography audit & fixes
+
+- **New test: [`tests/typography-cascade.test.ts`](./tests/typography-cascade.test.ts)** — 12 automated checks verifying every output HTML file against the authoritative type scale from `kit/typography.md`. Checks font-family, font-size, font-weight, line-height, minimum SmileyFace size, button font usage, and prohibited fonts.
+- **Font-size corrections** — 10 files still on the pre-v2.1 scale (e.g. `t-display` at 2rem instead of 1.5rem, `t-title-lg` at 1.375rem instead of 1.25rem). All corrected to canonical values.
+- **Line-height corrections** — body line-height updated from 1.5 → 1.625 across 12 files. Heading line-heights normalised to 1.25 (were 1.1–1.3). Body-sm/caption corrected from 1.4–1.45 → 1.625.
+- **Link weight** — `t-link` and `t-link-sm` corrected from 500 → 700 in `kitShowcase.html` and `productComparison.html`.
+- **Buttons using Inter** — `index.html` dropdown menu buttons and toast dismiss button switched from Inter to SmileyFace Bold. `patternsGallery.html` button similarly corrected.
+- **SmileyFace below 14px** — header nav items (13px), checkout payment tags (12–13px), and Switch24 step numbers/tags switched to Inter where SmileyFace was below the 14px minimum. `handshake-playground.html` 13.5px values bumped to 0.875rem (14px).
+
+### Tests
+
+- All 28 tests pass (12 typography-cascade + 1 token-consistency + 15 preservation).
+
+### Deferred items resolved
+
+- ~~Full typography scale cascade verification across all examples~~ — **Done.**
+
+v3 begins now: rename, package as a Kiro Power, and clean up.
+
+---
+
+## v2.4.0 — 2026-06-15
+
+New prototypes, checkout refinements, and a buttons/fields example page.
+
+### New prototype
+
+- **[`output/prototypes/switch24-basket.html`](./output/prototypes/switch24-basket.html)** — mobile basket screen for the Switch24 MVNO product. Built from Figma using AO tokens throughout; one non-system value flagged (`--switch24-purple #6f3ff5` — Switch24 brand colour not yet in the design system). White card + purple-bar pattern for cost totals; numbered step circles using the kit's blue selection theme.
+
+### Checkout flow improvements (PRs #3–#5)
+
+- **Payment step redesigned** — three payment method cards (Card, AO Finance, PayPal) with right-aligned logos. Finance card shows four options inline with green ticks, eligibility note, and T&Cs link. Nothing selected on load; billing/terms/submit hidden until a method is chosen.
+- **Bottom-sheet dialog** — vertically + horizontally centered on desktop (≥900px), bottom-anchored on mobile. Pointer-events guard prevents click interception when closed.
+- **Form layout** — step content constrained to 70% width and centered on desktop. Five Star membership moved above Continue CTA, gated on confirmed address. Alternative number marked optional.
+- **Mobile fixes** — restored mobile header (logo + Help + Basket), forced `color-scheme: light` to prevent OS dark-mode override, step labels always visible (not just the active step).
+
+### New example
+
+- **[`output/examples/buttons-and-fields.html`](./output/examples/buttons-and-fields.html)** — demonstrates header (mobile + desktop nav), all button variants/sizes, and the accessibility-wired field pattern (text, select, textarea, radio group, checkbox) with helper/success/error states.
+
+---
+
 ## v2.3.1 — 2026-06-15
 
 Repository cleanup — consolidated output directories, archived completed specs, and tidied git tracking.

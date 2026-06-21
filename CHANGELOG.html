@@ -252,37 +252,97 @@
 
   <!-- Remaining Gaps -->
   <details class="gaps-section">
-    <summary class="gaps-summary">Remaining Gaps — before v3 <span class="gaps-count">5 items</span></summary>
+    <summary class="gaps-summary">Remaining Gaps — before v3 <span class="gaps-count">3 items</span></summary>
     <ul>
       <li class="gap-item">
         <div class="gap-label">1. Property-based tests for checkout flow</div>
         <div class="gap-detail">Order total calculation, email/phone validation, step navigation invariant, address state machine, payment method exclusion, focus trap cycling — all marked optional in spec.</div>
       </li>
       <li class="gap-item">
-        <div class="gap-label">2. Typography scale cascade — full example verification</div>
-        <div class="gap-detail">The corrected type scale (reduced display sizes, unified line-heights) has been applied to kit files and most examples, but a full audit pass confirming every example renders with correct values hasn't been completed.</div>
-      </li>
-      <li class="gap-item">
-        <div class="gap-label">3. Header/Nav — full viewport variant extraction</div>
-        <div class="gap-detail">A header demo exists (<code>examples/headerDemo.html</code>) and the component is rewritten, but the checkout-specific header variant, minimal basket header, and responsive breakpoint behaviour haven't been fully documented with Figma screenshots.</div>
-      </li>
-      <li class="gap-item">
-        <div class="gap-label">4. Rename &amp; package as a Kiro Power</div>
+        <div class="gap-label">2. Rename &amp; package as a Kiro Power</div>
         <div class="gap-detail">The kit needs renaming from "ao-figma-make-v2" to its Power identity, with a <code>POWER.md</code>, steering files repackaged, and the <code>kit/</code> folder exposed as Power documentation. This gates v3.</div>
       </li>
       <li class="gap-item">
-        <div class="gap-label">5. Footer component — Figma validation</div>
+        <div class="gap-label">3. Footer component — Figma validation</div>
         <div class="gap-detail">Footer HTML/CSS exists in <code>kit/components.md</code> now, but it hasn't been validated against Figma in the same systematic way the other components were (no Figma screenshot comparison yet).</div>
       </li>
     </ul>
   </details>
+
+  <!-- v2.5.1 -->
+  <section class="version">
+    <div class="version-header">
+      <span class="version-number">v2.5.1</span>
+      <span class="version-date">18 June 2026</span>
+      <span class="version-tag version-tag--latest">Latest</span>
+    </div>
+    <p class="version-summary">Header/Nav component fully documented from working prototypes.</p>
+
+    <h3>Nav blueprint overhaul</h3>
+    <ul>
+      <li><strong>Core Site Header</strong> — blueprint extracted from <code>headerAndButtons.html</code>. Corrects desktop layout structure, search bar radius, icon label fonts, and promo link colour.</li>
+      <li><strong>Checkout Header</strong> — blueprint extracted from <code>checkout-flow.html</code>. Documents center phone/hours block with responsive show/hide behaviour.</li>
+      <li><strong>Header Selection Guide</strong> added to <code>kit/patterns.md</code> — table mapping every page type to its correct header variant.</li>
+      <li><strong>Basket Header</strong> variant retained with explicit documentation.</li>
+    </ul>
+  </section>
+
+  <!-- v2.5.0 -->
+  <section class="version">
+    <div class="version-header">
+      <span class="version-number">v2.5.0</span>
+      <span class="version-date">18 June 2026</span>
+    </div>
+    <p class="version-summary">Typography scale cascade verification — the last deferred item before v3.</p>
+
+    <h3>Typography audit &amp; fixes</h3>
+    <ul>
+      <li><strong>New test: <code>tests/typography-cascade.test.ts</code></strong> — 12 automated checks verifying every output HTML file against the authoritative type scale. Checks font-family, font-size, font-weight, line-height, minimum SmileyFace size, button font usage, and prohibited fonts.</li>
+      <li><strong>Font-size corrections</strong> — 10 files still on the pre-v2.1 scale (e.g. <code>t-display</code> at 2rem instead of 1.5rem). All corrected to canonical values.</li>
+      <li><strong>Line-height corrections</strong> — body line-height updated from 1.5 → 1.625 across 12 files. Heading line-heights normalised to 1.25. Body-sm/caption corrected from 1.4–1.45 → 1.625.</li>
+      <li><strong>Link weight</strong> — <code>t-link</code> and <code>t-link-sm</code> corrected from 500 → 700 in <code>kitShowcase.html</code> and <code>productComparison.html</code>.</li>
+      <li><strong>Buttons using Inter</strong> — <code>index.html</code> dropdown menu buttons and toast dismiss button switched from Inter to SmileyFace Bold. <code>patternsGallery.html</code> button similarly corrected.</li>
+      <li><strong>SmileyFace below 14px</strong> — header nav items (13px), checkout payment tags (12–13px), and Switch24 step numbers/tags switched to Inter. <code>handshake-playground.html</code> 13.5px values bumped to 0.875rem.</li>
+    </ul>
+
+    <h3>Tests</h3>
+    <ul>
+      <li>All 28 tests pass (12 typography-cascade + 1 token-consistency + 15 preservation).</li>
+    </ul>
+  </section>
+
+  <!-- v2.4.0 -->
+  <section class="version">
+    <div class="version-header">
+      <span class="version-number">v2.4.0</span>
+      <span class="version-date">15 June 2026</span>
+    </div>
+    <p class="version-summary">New prototypes, checkout refinements, and a buttons/fields example page.</p>
+
+    <h3>New prototype</h3>
+    <ul>
+      <li><strong><code>output/prototypes/switch24-basket.html</code></strong> — mobile basket screen for the Switch24 MVNO product. Built from Figma using AO tokens throughout; one non-system value flagged (<code>--switch24-purple #6f3ff5</code> — brand colour not yet in the design system).</li>
+    </ul>
+
+    <h3>Checkout flow improvements</h3>
+    <ul>
+      <li><strong>Payment step redesigned</strong> — three payment method cards (Card, AO Finance, PayPal) with right-aligned logos. Finance card shows four options inline with green ticks.</li>
+      <li><strong>Bottom-sheet dialog</strong> — vertically + horizontally centered on desktop, bottom-anchored on mobile.</li>
+      <li><strong>Form layout</strong> — step content constrained to 70% width on desktop. Five Star membership moved above Continue CTA.</li>
+      <li><strong>Mobile fixes</strong> — restored mobile header, forced <code>color-scheme: light</code>, step labels always visible.</li>
+    </ul>
+
+    <h3>New example</h3>
+    <ul>
+      <li><strong><code>output/examples/buttons-and-fields.html</code></strong> — demonstrates header, all button variants/sizes, and the accessibility-wired field pattern with helper/success/error states.</li>
+    </ul>
+  </section>
 
   <!-- v2.3.1 -->
   <section class="version">
     <div class="version-header">
       <span class="version-number">v2.3.1</span>
       <span class="version-date">15 June 2026</span>
-      <span class="version-tag version-tag--latest">Latest</span>
     </div>
     <p class="version-summary">Repository cleanup — consolidated output directories, archived completed specs, and tidied git tracking.</p>
 

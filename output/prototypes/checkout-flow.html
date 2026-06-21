@@ -102,6 +102,11 @@
       --radius-xs: 4px;  --radius-sm: 8px;  --radius-md: 16px;
       --radius-xl: 24px; --radius-2xl: 40px;
 
+      /* Notice surfaces */
+      --notice-warning-bg: #ffe3c2;
+      --notice-success-bg: #befcc8;
+      --notice-error-bg: #ffd8d2;
+
       /* Shadow */
       --shadow:    0 1px 3px rgba(1,22,48,0.08), 0 1px 2px rgba(1,22,48,0.05);
       --shadow-md: 0 4px 8px rgba(1,22,48,0.10), 0 2px 4px rgba(1,22,48,0.06);
@@ -150,8 +155,8 @@
     .t-body       { font-family: 'Inter', sans-serif; font-size: 1rem;    line-height: 1.625; }
     .t-body-sm    { font-family: 'Inter', sans-serif; font-size: 0.875rem; line-height: 1.625; }
     .t-caption    { font-family: 'Inter', sans-serif; font-size: 0.75rem;  line-height: 1.625; color: var(--type-tertiary); }
-    .t-link       { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem;    text-decoration: underline; color: var(--action-secondary-base); }
-    .t-link-sm    { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.875rem; text-decoration: underline; color: var(--action-secondary-base); }
+    .t-link       { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem;    text-decoration: none; color: var(--action-secondary-base); }
+    .t-link-sm    { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.875rem; text-decoration: none; color: var(--action-secondary-base); }
     .t-secondary  { color: var(--type-tertiary); }
 
     /* ============================================================
@@ -467,7 +472,7 @@
       font-size: 1rem; color: var(--type-primary); line-height: 1.25;
     }
     .payment-method-sub {
-      font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 0.8125rem;
+      font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.8125rem;
       color: var(--type-primary); line-height: 1.25; margin-top: 4px;
     }
     .payment-method-logos {
@@ -480,7 +485,7 @@
       padding: 6px 12px; max-width: 140px;
       white-space: normal; border-radius: var(--radius-sm); border: none;
       background: var(--ui-highlight-base); color: var(--ui-highlight-contrast);
-      font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 0.75rem;
+      font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.75rem;
     }
 
     /* Finance details — always visible inside the AO Finance card */
