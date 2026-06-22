@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AO Checkout Flow · Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://assets.ao.com/design-system/assets/icons/latest/strata-icons.css">
+<style>
+/* ─── Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: 'SmileyFace-Headline'; font-display: swap;
+  src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Headline.woff2') format('woff2'),
+       url('https://media.ao.com/fonts/smiley-face/SmileyFace-Headline.woff') format('woff');
+}
+@font-face {
+  font-family: 'SmileyFace'; font-weight: 100; font-display: swap;
+  src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Light.woff2') format('woff2'),
+       url('https://media.ao.com/fonts/smiley-face/SmileyFace-Light.woff') format('woff');
+}
+@font-face {
+  font-family: 'SmileyFace'; font-weight: 400; font-display: swap;
+  src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Regular.woff2') format('woff2'),
+       url('https://media.ao.com/fonts/smiley-face/SmileyFace-Regular.woff') format('woff');
+}
+@font-face {
+  font-family: 'SmileyFace'; font-weight: 500; font-display: swap;
+  src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Medium.woff2') format('woff2'),
+       url('https://media.ao.com/fonts/smiley-face/SmileyFace-Medium.woff') format('woff');
+}
+@font-face {
+  font-family: 'SmileyFace'; font-weight: 700; font-display: swap;
+  src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Bold.woff2') format('woff2'),
+       url('https://media.ao.com/fonts/smiley-face/SmileyFace-Bold.woff') format('woff');
+}
+
+/* ─── Tokens ─────────────────────────────────────────────── */
+:root {
+  --gray-10:#f8f9fa; --gray-20:#f0f2f2; --gray-30:#e2e7e8;
+  --gray-40:#d6dddf; --gray-50:#c1c7c9; --gray-60:#abb1b4;
+  --gray-70:#727677; --gray-80:#595d5e; --gray-90:#3f4344; --gray-100:#212121;
+
+  --brand-primary-base:#12c35a; --brand-primary-light:#befcc8; --brand-primary-dark:#02422b;
+
+  --type-primary:#011f44; --type-secondary:#212121; --type-tertiary:#595d5e;
+  --shadow-overlay:#011630;
+
+  --action-primary-base:#00893e; --action-primary-hover:#00560b;
+  --action-primary-focus:#00893e; --action-primary-active:#003d00;
+  --action-primary-contrast:#ffffff; --action-primary-glow:#12c35a;
+
+  --action-secondary-base:#0564c2; --action-secondary-hover:#00318f;
+  --action-secondary-focus:#0564c2; --action-secondary-active:#001876;
+  --action-secondary-contrast:#ffffff; --action-secondary-glow:#40a1f8;
+
+  --action-light-base:#ffffff; --action-light-contrast:#011f44; --action-light-glow:#40a1f8;
+  --action-dark-base:#011f44; --action-dark-contrast:#ffffff; --action-dark-glow:#40a1f8;
+  --action-inactive-base:#727677; --action-inactive-contrast:#ffffff;
+
+  --ui-core-base:#ffffff; --ui-core-contrast:#212121; --ui-core-accent:#d6dddf;
+  --ui-neutral-base:#f0f2f2; --ui-neutral-contrast:#212121; --ui-neutral-accent:#abb1b4;
+  --ui-highlight-base:#edf2ff; --ui-highlight-contrast:#00318f; --ui-highlight-accent:#00318f;
+  --ui-success-base:#f4fce3; --ui-success-contrast:#02422b; --ui-success-accent:#00893e;
+  --ui-warning-base:#fff4e6; --ui-warning-contrast:#ad5a00; --ui-warning-accent:#ff9e36;
+  --ui-error-base:#fff0f6; --ui-error-contrast:#b50016; --ui-error-accent:#b50016;
+  --ui-dark-base:#011f44; --ui-dark-contrast:#ffffff; --ui-dark-accent:#011f44;
+
+  --notice-warning-bg:#ffe3c2; --notice-success-bg:#befcc8; --notice-error-bg:#ffd8d2;
+
+  --radius-xs:4px; --radius-sm:8px; --radius-md:16px; --radius-xl:24px; --radius-2xl:40px;
+
+  --shadow:0 1px 3px rgba(1,22,48,0.08),0 1px 2px rgba(1,22,48,0.05);
+  --shadow-md:0 4px 8px rgba(1,22,48,0.10),0 2px 4px rgba(1,22,48,0.06);
+  --shadow-lg:0 10px 28px rgba(1,22,48,0.13),0 4px 8px rgba(1,22,48,0.07);
+  --shadow-xl:0 20px 48px rgba(1,22,48,0.18),0 8px 16px rgba(1,22,48,0.10);
+}
+
+/* ─── Reset & base ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem; line-height: 1.625;
+  color: var(--type-secondary);
+  background: var(--gray-10);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--action-secondary-base); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ─── Typography ─────────────────────────────────────────── */
+.t-display-headline { font-family:'SmileyFace-Headline',Georgia,serif; font-size:2.5rem; line-height:1.0; color:var(--type-primary); }
+.t-display     { font-family:'SmileyFace',Georgia,serif; font-weight:700; font-size:1.5rem; line-height:1.25; color:var(--type-primary); }
+.t-title-lg    { font-family:'SmileyFace',Georgia,serif; font-weight:700; font-size:1.25rem; line-height:1.25; color:var(--type-primary); }
+.t-title       { font-family:'SmileyFace',Georgia,serif; font-weight:700; font-size:1rem; line-height:1.25; color:var(--type-primary); }
+.t-title-sm    { font-family:'SmileyFace',Georgia,serif; font-weight:700; font-size:0.875rem; line-height:1.25; color:var(--type-primary); }
+.t-cta         { font-family:'SmileyFace',Georgia,serif; font-weight:700; font-size:1rem; line-height:1.25; }
+.t-body        { font-size:1rem; line-height:1.625; }
+.t-body-sm     { font-size:0.875rem; line-height:1.625; }
+.t-caption     { font-size:0.75rem; line-height:1.625; color:var(--type-tertiary); }
+.t-link        { font-weight:700; font-size:1rem; color:var(--action-secondary-base); text-decoration:none; }
+.t-link:hover  { text-decoration:underline; }
+.t-link-sm     { font-weight:700; font-size:0.875rem; color:var(--action-secondary-base); text-decoration:none; }
+.t-link-sm:hover { text-decoration:underline; }
+.t-secondary   { color:var(--type-tertiary); }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:0.5rem;
+  padding:0.875rem 1.5rem; border-radius:var(--radius-sm);
+  font-family:'SmileyFace',Georgia,serif; font-weight:700; font-size:1rem; line-height:1;
+  border:1px solid transparent; cursor:pointer; white-space:nowrap; text-decoration:none;
+  transition:background 150ms,color 150ms,border-color 150ms,box-shadow 150ms,transform 150ms;
+}
+.btn:focus-visible { outline:3px solid var(--action-secondary-glow); outline-offset:2px; }
+@media (prefers-reduced-motion:no-preference) {
+  .btn:active:not(:disabled):not(.is-disabled) { transform:translateY(1px); box-shadow:var(--shadow); }
+}
+.btn-primary   { background:var(--action-primary-base); color:var(--action-primary-contrast); border-color:var(--action-primary-base); }
+.btn-primary:hover:not(:disabled) { background:var(--action-primary-hover); border-color:var(--action-primary-hover); }
+.btn-secondary { background:transparent; color:var(--action-secondary-base); border-color:var(--action-secondary-base); }
+.btn-secondary:hover:not(:disabled) { background:var(--ui-highlight-base); border-color:var(--action-secondary-hover); color:var(--action-secondary-hover); }
+.btn-tertiary  { background:transparent; color:var(--type-secondary); border-color:var(--gray-40); }
+.btn-tertiary:hover:not(:disabled) { background:var(--gray-20); border-color:var(--gray-50); }
+.btn-dark      { background:var(--action-dark-base); color:var(--action-dark-contrast); border-color:var(--action-dark-base); }
+.btn-sm   { padding:0.6875rem 1rem; font-size:0.875rem; }
+.btn-lg   { padding:1.125rem 2rem; font-size:1.0625rem; }
+.btn-full { width:100%; }
+.btn-inactive { background:var(--gray-30); color:var(--gray-70); border-color:var(--gray-30); cursor:not-allowed; }
+
+/* ─── Fields ─────────────────────────────────────────────── */
+.field { display:flex; flex-direction:column; gap:0.25rem; }
+.field-label { font-size:0.875rem; font-weight:400; color:var(--type-secondary); }
+.field-label-required::after { content:' *'; color:var(--ui-error-accent); }
+.field-input {
+  height:48px; padding:0 0.875rem;
+  border:1px solid var(--gray-50); border-radius:var(--radius-sm);
+  font-family:'Inter',sans-serif; font-size:0.875rem; color:var(--type-secondary);
+  background:var(--ui-core-base); outline:none; width:100%;
+  transition:border-color 150ms,box-shadow 150ms;
+}
+.field-input::placeholder { color:var(--gray-60); }
+.field-input:focus-visible { border-color:var(--action-secondary-base); box-shadow:0 0 0 3px rgba(5,100,194,0.15); }
+.field-input:disabled { background:var(--gray-10); color:var(--gray-70); cursor:not-allowed; border-color:var(--gray-30); }
+.field-input.is-error   { border-color:var(--ui-error-accent); background:var(--ui-error-base); }
+.field-input.is-success { border-color:var(--ui-success-accent); background:var(--ui-success-base); }
+.field-msg { font-size:0.8125rem; }
+.field-msg.is-error   { color:var(--ui-error-contrast); }
+.field-msg.is-success { color:var(--ui-success-contrast); }
+.field-msg.is-helper  { color:var(--type-tertiary); }
+textarea.field-input { height:auto; padding:0.75rem 0.875rem; resize:vertical; }
+.field-select-wrap { position:relative; }
+.field-select-wrap::after {
+  content:''; pointer-events:none; position:absolute; right:0.75rem; top:50%;
+  transform:translateY(-50%); width:0; height:0;
+  border-left:5px solid transparent; border-right:5px solid transparent; border-top:6px solid var(--gray-70);
+}
+select.field-input { appearance:none; padding-right:2.5rem; }
+
+/* ─── Card ───────────────────────────────────────────────── */
+.card {
+  background:var(--ui-core-base); border:1px solid var(--gray-40);
+  border-radius:var(--radius-md); padding:1.5rem;
+}
+.card-raised { box-shadow:var(--shadow-md); }
+.card-success { background:var(--ui-success-base); border-color:var(--ui-success-accent); }
+.card-highlight { background:var(--ui-highlight-base); border-color:var(--ui-highlight-accent); }
+.card-error { background:var(--ui-error-base); border-color:var(--ui-error-accent); }
+.card-divider { height:1px; background:var(--gray-30); margin:1rem -1.5rem; }
+
+/* ─── Tag ────────────────────────────────────────────────── */
+.tag {
+  display:inline-flex; align-items:center; gap:0.25rem;
+  padding:0.2rem 0.625rem; border-radius:var(--radius-2xl);
+  font-size:0.75rem; font-weight:500; line-height:1.4; border:1px solid transparent;
+}
+.tag-success   { background:var(--ui-success-base); color:var(--ui-success-contrast); border-color:var(--ui-success-accent); }
+.tag-highlight { background:var(--ui-highlight-base); color:var(--ui-highlight-contrast); border-color:var(--ui-highlight-accent); }
+.tag-neutral   { background:var(--ui-neutral-base); color:var(--type-secondary); border-color:var(--gray-40); }
+.tag-warning   { background:var(--ui-warning-base); color:var(--ui-warning-contrast); border-color:var(--ui-warning-accent); }
+.tag-error     { background:var(--ui-error-base); color:var(--ui-error-contrast); border-color:var(--ui-error-accent); }
+
+/* ─── Notice ─────────────────────────────────────────────── */
+.notice {
+  display:flex; gap:0.5rem; align-items:flex-start;
+  padding:0.75rem; border-radius:var(--radius-sm);
+  font-size:0.75rem; line-height:1.625;
+}
+.notice-icon { flex-shrink:0; width:1.5rem; height:1.5rem; font-size:1.5rem; line-height:1; }
+.notice-content { display:flex; flex-direction:column; flex:1; min-width:0; }
+.notice-title { font-weight:700; color:var(--type-primary); display:block; }
+.notice-body  { font-weight:400; color:var(--type-tertiary); display:block; }
+.notice-link  { font-weight:700; color:var(--action-secondary-base); text-decoration:none; padding-top:2px; }
+.notice-link:hover { text-decoration:underline; }
+.notice-info    { background:var(--ui-highlight-base); }
+.notice-info .notice-icon { color:var(--action-secondary-base); }
+.notice-warning { background:var(--notice-warning-bg,#ffe3c2); }
+.notice-warning .notice-icon { color:var(--ui-warning-accent); }
+.notice-success { background:var(--notice-success-bg,#befcc8); }
+.notice-success .notice-icon { color:var(--action-primary-base); }
+.notice-error   { background:var(--notice-error-bg,#ffd8d2); }
+.notice-error .notice-icon { color:var(--ui-error-accent); }
+
+/* ─── Toggle items ───────────────────────────────────────── */
+.toggle-group { display:flex; flex-direction:column; gap:0.5rem; border:0; padding:0; margin:0; }
+.toggle-group--inline { flex-direction:row; flex-wrap:wrap; }
+.toggle-group--inline > .toggle-item { flex:1 1 0; min-width:0; }
+.toggle-item {
+  position:relative; display:flex; align-items:flex-start; gap:0.75rem;
+  padding:1rem 1.125rem; border-radius:var(--radius-sm);
+  border:1px solid var(--gray-50); background:var(--ui-core-base); cursor:pointer;
+  transition:border-color 150ms,background 150ms,box-shadow 150ms;
+}
+.toggle-item input {
+  appearance:none; -webkit-appearance:none; width:20px; height:20px; flex-shrink:0; margin-top:1px;
+  border:2px solid var(--gray-50); background:var(--ui-core-base); cursor:pointer;
+  transition:border-color 150ms,background 150ms;
+}
+.toggle-item input[type="radio"] { border-radius:50%; }
+.toggle-item input[type="checkbox"] { border-radius:var(--radius-xs); }
+.toggle-item input:checked {
+  border-color:var(--action-secondary-base); background:var(--action-secondary-base);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 11.5L3 8l1-1 2.5 2.5 5-5 1 1z' fill='white'/%3E%3C/svg%3E");
+  background-size:14px; background-position:center; background-repeat:no-repeat;
+}
+.toggle-item input[type="radio"]:checked {
+  background-image:none; box-shadow:inset 0 0 0 4px var(--ui-core-base);
+}
+.toggle-item:hover                { border-color:var(--gray-60); background:var(--gray-10); }
+.toggle-item:has(:focus-visible)  { outline:0; box-shadow:0 0 0 4px var(--action-secondary-glow); border-color:var(--action-secondary-base); }
+.toggle-item:has(:checked) { border-color:var(--action-secondary-base); background:color-mix(in srgb,var(--action-secondary-base) 8%,white); }
+.toggle-item:has(:disabled) { background:var(--gray-20); border-color:var(--gray-30); cursor:not-allowed; }
+.toggle-item-body  { display:flex; flex-direction:column; gap:0.125rem; min-width:0; flex:1; }
+.toggle-item-label { font-size:0.9375rem; font-weight:700; color:var(--type-secondary); }
+.toggle-item-sub   { font-size:0.8125rem; color:var(--type-tertiary); }
+.toggle-item-line  { display:block; }
+
+/* ─── Nav — Checkout header ──────────────────────────────── */
+[data-aods="nav"] { position:sticky; top:0; z-index:20; background:var(--ui-core-base); box-shadow:var(--shadow); }
+.nav-mobile {
+  max-width:1200px; margin:0 auto; background:var(--ui-core-base);
+  display:flex; align-items:center; gap:0.75rem; padding:0.75rem 1rem;
+}
+.nav-logo { display:flex; align-items:center; text-decoration:none; flex-shrink:0; }
+.nav-logo svg { display:block; }
+.nav-checkout-center {
+  flex:1; text-align:center; display:none;
+  font-size:0.8125rem; line-height:1.35; color:var(--type-tertiary);
+}
+.nav-checkout-center strong { color:var(--type-secondary); }
+@media (min-width:544px) {
+  .nav-checkout-center { display:block; }
+  .nav-checkout-help { display:none; }
+}
+.nav-checkout-icons { display:flex; align-items:center; gap:0.5rem; margin-left:auto; }
+.nav-icon {
+  display:flex; flex-direction:column; align-items:center; gap:0.125rem;
+  padding:0.375rem 0.5rem; color:var(--type-secondary); text-decoration:none;
+  font-size:0.625rem; border:none; background:transparent; cursor:pointer;
+  border-radius:var(--radius-xs); transition:background 150ms;
+}
+.nav-icon:hover { background:var(--gray-10); }
+.nav-icon-img { font-size:1.375rem; line-height:1; }
+.nav-icon-label { font-family:'Inter',sans-serif; font-size:0.625rem; color:var(--type-tertiary); }
+.nav-icon--badge { position:relative; }
+.nav-icon--badge::after {
+  content:attr(data-count); position:absolute; top:0.125rem; right:0.125rem;
+  min-width:16px; height:16px; padding:0 4px;
+  background:var(--action-primary-base); color:#fff;
+  border-radius:var(--radius-2xl); font-size:0.625rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center; line-height:1;
+}
+.nav-accent { height:4px; background:var(--action-primary-base); }
+
+/* ─── Step Navigator ─────────────────────────────────────── */
+.steps-wrap { background:var(--ui-core-base); border-bottom:1px solid var(--gray-30); }
+.steps {
+  display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px;
+  max-width:1200px; margin:0 auto; padding:1rem 1rem;
+}
+.steps__tab {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  padding:0.625rem 1.5rem 0.625rem 2rem;
+  border:none; background:var(--gray-20);
+  font-family:'SmileyFace',Georgia,serif; font-weight:700; font-size:0.9375rem;
+  color:var(--type-tertiary); cursor:not-allowed; text-decoration:none; white-space:nowrap;
+  clip-path:polygon(0% 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 0% 100%, 12px 50%);
+  transition:background 150ms,color 150ms;
+}
+.steps__tab:first-child {
+  clip-path:polygon(0% 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 0% 100%);
+  padding-left:1.25rem;
+}
+.steps__tab[aria-selected="true"] {
+  background:var(--action-secondary-base); color:var(--action-secondary-contrast); cursor:default;
+}
+.steps__tab--completed {
+  background:var(--ui-highlight-base); color:var(--action-secondary-base);
+  cursor:pointer;
+}
+.steps__tab--completed:hover { background:color-mix(in srgb,var(--action-secondary-base) 12%,white); }
+.steps__tab:focus-visible { outline:3px solid var(--action-secondary-glow); outline-offset:2px; }
+.step-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:18px; height:18px; border-radius:50%; margin-right:0.375rem;
+  font-size:0.6875rem; font-weight:700; flex-shrink:0;
+  background:rgba(255,255,255,0.2);
+}
+.steps__tab--completed .step-num { background:var(--action-secondary-base); color:#fff; }
+.steps__tab[aria-selected="true"] .step-num { background:rgba(255,255,255,0.25); color:#fff; }
+.steps__tab:not([aria-selected="true"]):not(.steps__tab--completed) .step-num { background:var(--gray-40); color:var(--type-tertiary); }
+
+/* ─── Checkout layout ────────────────────────────────────── */
+.checkout-grid {
+  display:grid; grid-template-columns:1fr; gap:24px;
+  max-width:1200px; margin:0 auto; padding:24px 16px;
+}
+.checkout-main { min-width:0; }
+.checkout-sidebar { min-width:0; }
+@media (min-width:900px) {
+  .checkout-grid { grid-template-columns:3fr 2fr; gap:40px; padding:40px 32px; }
+  .checkout-sidebar { position:sticky; top:96px; align-self:start; }
+}
+
+/* ─── Step panels ────────────────────────────────────────── */
+.step-panel { display:none; }
+.step-panel.is-active { display:block; }
+
+/* ─── Delivery day pills ─────────────────────────────────── */
+.delivery-day-row { display:flex; align-items:stretch; gap:0.5rem; }
+.delivery-pills {
+  display:flex; gap:0.5rem; flex:1; overflow-x:auto;
+  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+}
+.delivery-pills::-webkit-scrollbar { display:none; }
+.delivery-pills .toggle-item {
+  flex:1 0 0; min-width:5.5rem;
+  flex-direction:column; align-items:center; text-align:center;
+  padding:0.75rem 0.5rem; border-radius:var(--radius-sm);
+  scroll-snap-align:start;
+}
+.delivery-pills .toggle-item input { position:absolute; opacity:0; width:0; height:0; }
+.delivery-pills .toggle-item-body { align-items:center; }
+.delivery-price {
+  font-size:0.875rem; color:var(--type-primary);
+  font-family:'SmileyFace',Georgia,serif; font-weight:700;
+}
+.delivery-pills .toggle-item.is-disabled {
+  background:var(--gray-20); border-color:var(--gray-30); cursor:not-allowed;
+}
+.delivery-pills .toggle-item.is-disabled .toggle-item-label,
+.delivery-pills .toggle-item.is-disabled .toggle-item-sub { color:var(--gray-60); }
+.delivery-nav-btn {
+  display:flex; align-items:center; justify-content:center;
+  width:2.5rem; flex-shrink:0;
+  background:var(--ui-highlight-base); border:1px solid var(--action-secondary-base);
+  border-radius:var(--radius-sm); color:var(--action-secondary-base); cursor:pointer;
+  transition:background 150ms;
+}
+.delivery-nav-btn:hover { background:var(--action-secondary-base); color:#fff; }
+
+/* ─── Order summary sidebar ──────────────────────────────── */
+.summary-product {
+  display:grid; grid-template-columns:56px 1fr auto;
+  gap:12px; align-items:start; margin-bottom:8px;
+}
+.summary-product + .summary-product { margin-top:16px; padding-top:16px; border-top:1px solid var(--gray-20); }
+.summary-product__image {
+  width:56px; height:56px; flex-shrink:0;
+  border-radius:var(--radius-xs); object-fit:contain;
+  background:var(--gray-10); border:1px solid var(--gray-20);
+}
+.summary-product__details { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.summary-product__name { font-size:0.8125rem; line-height:1.4; color:var(--type-primary); }
+.summary-product__qty { font-size:0.75rem; color:var(--type-tertiary); }
+.summary-product__price { font-weight:700; font-size:0.875rem; color:var(--type-primary); text-align:right; white-space:nowrap; }
+.summary-lines { display:flex; flex-direction:column; gap:8px; padding-top:16px; border-top:1px solid var(--gray-30); margin-top:16px; }
+.summary-line { display:flex; justify-content:space-between; align-items:baseline; font-size:0.875rem; color:var(--type-secondary); }
+.summary-line__value { font-weight:400; text-align:right; }
+.summary-line--total { padding-top:12px; border-top:1px solid var(--gray-30); }
+.summary-line--total .summary-line__label,
+.summary-line--total .summary-line__value { font-family:'SmileyFace',Georgia,serif; font-weight:700; font-size:1.25rem; color:var(--type-primary); }
+
+/* ─── Payment method cards ───────────────────────────────── */
+.payment-method { display:none; }
+.payment-method.is-active { display:block; }
+.payment-logo { display:flex; align-items:center; gap:0.5rem; }
+.payment-logo-badge {
+  height:28px; padding:0 8px; border-radius:4px; border:1px solid var(--gray-30);
+  background:#fff; display:flex; align-items:center; font-weight:700; font-size:0.75rem;
+}
+.card-number-grid { display:grid; grid-template-columns:1fr; gap:1rem; }
+@media (min-width:480px) { .card-number-grid { grid-template-columns:1fr 1fr; } }
+.card-expiry-cvv { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+/* ─── Trust badges row ───────────────────────────────────── */
+.trust-row {
+  display:flex; align-items:center; justify-content:center; gap:1.5rem;
+  padding:0.75rem; flex-wrap:wrap;
+}
+.trust-badge {
+  display:flex; align-items:center; gap:0.375rem;
+  font-size:0.75rem; color:var(--type-tertiary); font-weight:500;
+}
+
+/* ─── Accordion ──────────────────────────────────────────── */
+.accordion { overflow:hidden; }
+.accordion-item { border-bottom:1px solid var(--gray-40); }
+.accordion-item:last-child { border-bottom:none; }
+.accordion-header {
+  display:flex; align-items:center; justify-content:space-between;
+  width:100%; padding:1rem; background:var(--ui-core-base); border:none; cursor:pointer;
+  font-family:'SmileyFace',Georgia,serif; font-size:1rem; font-weight:700; color:var(--type-primary);
+  text-align:left; transition:background 150ms;
+}
+.accordion-header:hover,
+.accordion-header[aria-expanded="true"] { background:var(--gray-10); }
+.accordion-chevron { color:var(--gray-70); transition:transform 200ms; font-size:1.125rem; }
+.accordion-header[aria-expanded="true"] .accordion-chevron { transform:rotate(180deg); }
+.accordion-body { padding:0 1rem 1rem; font-size:0.875rem; color:var(--type-secondary); }
+.accordion-body[hidden] { display:none; }
+
+/* ─── Confirmation page ──────────────────────────────────── */
+.confirmation-wrap { max-width:640px; margin:0 auto; padding:0 1rem 4rem; }
+.confirmation-hero { text-align:center; padding:2.5rem 1.5rem 2rem; }
+.confirmation-tick {
+  width:72px; height:72px; border-radius:50%;
+  background:var(--ui-success-base); border:2px solid var(--ui-success-accent);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 1.25rem; font-size:2rem; color:var(--action-primary-base);
+}
+.order-steps-list { display:flex; flex-direction:column; }
+.order-step-row {
+  display:flex; gap:1rem; padding:0.875rem 0;
+  border-bottom:1px solid var(--gray-30);
+}
+.order-step-row:last-child { border-bottom:none; }
+.order-step-num {
+  width:28px; height:28px; border-radius:50%; flex-shrink:0;
+  background:var(--type-primary); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.75rem; font-weight:700;
+}
+
+/* ─── Form row helpers ───────────────────────────────────── */
+.form-row { display:grid; grid-template-columns:1fr; gap:1rem; }
+@media (min-width:480px) { .form-row { grid-template-columns:1fr 1fr; } }
+.section-gap { display:flex; flex-direction:column; gap:1.25rem; }
+
+/* ─── AO Membership upsell ───────────────────────────────── */
+.membership-card {
+  background:var(--type-primary); border-radius:var(--radius-md);
+  padding:1.25rem; color:#fff; position:relative; overflow:hidden;
+}
+.membership-card::before {
+  content:''; position:absolute; top:-20px; right:-20px;
+  width:100px; height:100px; border-radius:50%;
+  background:rgba(18,195,90,0.15);
+}
+.membership-card::after {
+  content:''; position:absolute; bottom:-30px; right:30px;
+  width:70px; height:70px; border-radius:50%;
+  background:rgba(18,195,90,0.10);
+}
+
+/* ─── Bottom sheet ───────────────────────────────────────── */
+.bottom-sheet-scrim { position:fixed; inset:0; background:rgba(1,22,48,0.5); z-index:100; display:none; }
+.bottom-sheet-scrim.is-open { display:block; }
+.bottom-sheet {
+  position:fixed; bottom:0; left:0; right:0;
+  background:var(--ui-core-base); border-radius:var(--radius-md) var(--radius-md) 0 0;
+  padding:32px 24px; z-index:101; transform:translateY(100%);
+  max-height:80vh; overflow-y:auto; pointer-events:none;
+}
+.bottom-sheet.is-open { transform:translateY(0); pointer-events:auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .bottom-sheet { transition:transform 300ms ease-out; }
+}
+@media (min-width:900px) {
+  .bottom-sheet {
+    max-width:480px; top:50%; bottom:auto; left:50%;
+    transform:translate(-50%, calc(-50% + 24px));
+    opacity:0; border-radius:var(--radius-md); max-height:calc(100vh - 48px);
+  }
+  .bottom-sheet.is-open { transform:translate(-50%,-50%); opacity:1; }
+}
+
+/* ─── Utility ────────────────────────────────────────────── */
+.mt-1 { margin-top:0.25rem; }
+.mt-2 { margin-top:0.5rem; }
+.mt-3 { margin-top:0.75rem; }
+.mt-4 { margin-top:1rem; }
+.mt-6 { margin-top:1.5rem; }
+.mt-8 { margin-top:2rem; }
+.mb-1 { margin-bottom:0.25rem; }
+.mb-2 { margin-bottom:0.5rem; }
+.mb-3 { margin-bottom:0.75rem; }
+.mb-4 { margin-bottom:1rem; }
+.mb-6 { margin-bottom:1.5rem; }
+.flex-between { display:flex; justify-content:space-between; align-items:baseline; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAV — CHECKOUT HEADER
+══════════════════════════════════════════════════════════ -->
+<header data-aods="nav">
+  <div class="nav-mobile">
+    <a href="/" class="nav-logo" aria-label="AO Home">
+      <i class="ico ico-ao-logo" style="font-size:2.5rem; color:var(--type-primary);" aria-hidden="true"></i>
+    </a>
+    <div class="nav-checkout-center">
+      <p style="font-weight:600; color:var(--type-secondary);">0161 470 1600</p>
+      <p>Open weekdays <strong>8am – 7pm</strong>, weekends <strong>8am – 5pm</strong></p>
+    </div>
+    <div class="nav-checkout-icons">
+      <a href="/help" class="nav-icon nav-checkout-help" aria-label="Help">
+        <i class="ico ico-call nav-icon-img" aria-hidden="true"></i>
+        <span class="nav-icon-label">Help</span>
+      </a>
+      <a href="/basket" class="nav-icon nav-icon--badge" aria-label="Basket, 2 items" data-count="2">
+        <i class="ico ico-basket nav-icon-img" aria-hidden="true"></i>
+        <span class="nav-icon-label">Basket</span>
+      </a>
+    </div>
+  </div>
+  <div class="nav-accent"></div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════
+     STEP NAVIGATOR
+══════════════════════════════════════════════════════════ -->
+<div class="steps-wrap">
+  <nav class="steps" role="tablist" aria-label="Checkout steps" id="step-nav">
+    <button class="steps__tab" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" data-step="1">
+      <span class="step-num">1</span>
+      <span class="steps__tab-label">Delivery</span>
+    </button>
+    <button class="steps__tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" data-step="2" disabled>
+      <span class="step-num">2</span>
+      <span class="steps__tab-label">Contact</span>
+    </button>
+    <button class="steps__tab" id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" data-step="3" disabled>
+      <span class="step-num">3</span>
+      <span class="steps__tab-label">Payment</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN CHECKOUT GRID
+══════════════════════════════════════════════════════════ -->
+<main>
+
+<!-- ── Confirmation (hidden until step 4) ─────────────────── -->
+<div id="panel-confirm" class="step-panel confirmation-wrap" style="padding-top:2rem;">
+  <div class="confirmation-hero">
+    <div class="confirmation-tick" aria-hidden="true"><i class="ico ico-tick-circle"></i></div>
+    <h1 class="t-display-headline" style="margin-bottom:0.5rem;">You're all set, Sarah.</h1>
+    <p class="t-body t-secondary" style="max-width:44ch; margin:0 auto;">
+      Your order is confirmed. We'll keep you updated every step of the way.
+    </p>
+    <span style="display:inline-flex; align-items:center; gap:0.5rem; background:var(--gray-10); border:1px solid var(--gray-40); border-radius:var(--radius-2xl); padding:0.375rem 1rem; font-size:0.875rem; color:var(--type-tertiary); margin-top:0.75rem;">
+      Order <strong style="color:var(--type-secondary);">#AO-228341</strong> · 22 Jun 2026
+    </span>
+  </div>
+
+  <div class="card" data-aods="card" style="margin-bottom:1rem;">
+    <h2 class="t-title" style="margin-bottom:1rem;">Your delivery</h2>
+    <p class="t-body-sm" style="font-weight:600;">Thursday 25 Jun, 8am – 1pm</p>
+    <p class="t-body-sm t-secondary">14 Maple Close, Manchester, M14 5RQ</p>
+    <div class="card-divider"></div>
+    <div class="notice notice-success" role="status" data-aods="notice">
+      <i class="ico ico-tick-circle notice-icon" aria-hidden="true"></i>
+      <div class="notice-content">
+        <strong class="notice-title">Confirmation sent to sarah@example.com</strong>
+        <span class="notice-body">Check your inbox for full order details.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-aods="card" style="margin-bottom:1.5rem;">
+    <h2 class="t-title" style="margin-bottom:1.25rem;">What happens next</h2>
+    <div class="order-steps-list">
+      <div class="order-step-row">
+        <div class="order-step-num">1</div>
+        <div>
+          <p class="t-body-sm" style="font-weight:600; margin-bottom:0.25rem;">Confirmation email on its way</p>
+          <p class="t-body-sm t-secondary">Full order summary sent to your inbox within a few minutes.</p>
+        </div>
+      </div>
+      <div class="order-step-row">
+        <div class="order-step-num">2</div>
+        <div>
+          <p class="t-body-sm" style="font-weight:600; margin-bottom:0.25rem;">We'll text you the morning of delivery</p>
+          <p class="t-body-sm t-secondary">Your 1-hour delivery window, driver name, and a live tracking link.</p>
+        </div>
+      </div>
+      <div class="order-step-row">
+        <div class="order-step-num">3</div>
+        <div>
+          <p class="t-body-sm" style="font-weight:600; margin-bottom:0.25rem;">Your order arrives Thursday</p>
+          <p class="t-body-sm t-secondary">Our AO team will deliver to your room of choice and take away the packaging.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:0.75rem;">
+    <a href="#" class="btn btn-primary btn-lg btn-full" data-aods="button">Track your order</a>
+    <a href="/" class="btn btn-secondary btn-full" data-aods="button">Continue shopping</a>
+  </div>
+</div>
+
+<!-- ── Checkout grid (steps 1–3) ──────────────────────────── -->
+<div class="checkout-grid" id="checkout-grid">
+
+  <!-- ════════════════════════════════════════════════════
+       MAIN COLUMN
+  ════════════════════════════════════════════════════ -->
+  <div class="checkout-main">
+
+    <!-- ────────────────────────────────────────
+         STEP 1: DELIVERY
+    ──────────────────────────────────────── -->
+    <div id="panel-1" class="step-panel is-active" role="tabpanel" aria-labelledby="tab-1">
+
+      <!-- Delivery address summary -->
+      <div class="card" data-aods="card" style="margin-bottom:1.5rem;">
+        <div class="flex-between" style="margin-bottom:0.75rem;">
+          <h2 class="t-title">Deliver to</h2>
+          <a href="#" class="t-link-sm">Change</a>
+        </div>
+        <p class="t-body-sm" style="font-weight:600; margin-bottom:0.125rem;">Sarah Mitchell</p>
+        <p class="t-body-sm t-secondary">14 Maple Close, Manchester, M14 5RQ</p>
+      </div>
+
+      <!-- Delivery day picker -->
+      <div class="card" data-aods="card" style="margin-bottom:1.5rem;">
+        <h2 class="t-title" style="margin-bottom:0.25rem;">Choose a delivery date</h2>
+        <p class="t-body-sm t-secondary" style="margin-bottom:1rem;">We can deliver as soon as Thursday 25 Jun — free.</p>
+
+        <fieldset data-aods="radio-button-group" style="border:0; padding:0; margin:0 0 1.5rem;">
+          <legend class="visually-hidden">Choose your delivery day</legend>
+          <div class="delivery-day-row">
+            <div class="delivery-pills" id="delivery-pills">
+              <label class="toggle-item" data-aods="radio-button">
+                <input type="radio" name="delivery-day" value="thu" checked>
+                <div class="toggle-item-body">
+                  <strong class="toggle-item-line toggle-item-label">Thu</strong>
+                  <span class="toggle-item-line toggle-item-sub">25 Jun</span>
+                  <strong class="toggle-item-line delivery-price">FREE</strong>
+                </div>
+              </label>
+              <label class="toggle-item" data-aods="radio-button">
+                <input type="radio" name="delivery-day" value="fri">
+                <div class="toggle-item-body">
+                  <strong class="toggle-item-line toggle-item-label">Fri</strong>
+                  <span class="toggle-item-line toggle-item-sub">26 Jun</span>
+                  <strong class="toggle-item-line delivery-price">FREE</strong>
+                </div>
+              </label>
+              <label class="toggle-item is-disabled" data-aods="radio-button">
+                <input type="radio" name="delivery-day" value="sat" disabled>
+                <div class="toggle-item-body">
+                  <strong class="toggle-item-line toggle-item-label">Sat</strong>
+                  <span class="toggle-item-line toggle-item-sub">27 Jun</span>
+                  <span class="toggle-item-line toggle-item-sub" style="font-size:0.75rem;">Unavailable</span>
+                </div>
+              </label>
+              <label class="toggle-item" data-aods="radio-button">
+                <input type="radio" name="delivery-day" value="sun">
+                <div class="toggle-item-body">
+                  <strong class="toggle-item-line toggle-item-label">Sun</strong>
+                  <span class="toggle-item-line toggle-item-sub">28 Jun</span>
+                  <strong class="toggle-item-line delivery-price">FREE</strong>
+                </div>
+              </label>
+              <label class="toggle-item" data-aods="radio-button">
+                <input type="radio" name="delivery-day" value="mon">
+                <div class="toggle-item-body">
+                  <strong class="toggle-item-line toggle-item-label">Mon</strong>
+                  <span class="toggle-item-line toggle-item-sub">29 Jun</span>
+                  <strong class="toggle-item-line delivery-price">FREE</strong>
+                </div>
+              </label>
+              <label class="toggle-item" data-aods="radio-button">
+                <input type="radio" name="delivery-day" value="tue">
+                <div class="toggle-item-body">
+                  <strong class="toggle-item-line toggle-item-label">Tue</strong>
+                  <span class="toggle-item-line toggle-item-sub">30 Jun</span>
+                  <strong class="toggle-item-line delivery-price">FREE</strong>
+                </div>
+              </label>
+              <label class="toggle-item" data-aods="radio-button">
+                <input type="radio" name="delivery-day" value="wed">
+                <div class="toggle-item-body">
+                  <strong class="toggle-item-line toggle-item-label">Wed</strong>
+                  <span class="toggle-item-line toggle-item-sub">1 Jul</span>
+                  <strong class="toggle-item-line delivery-price">FREE</strong>
+                </div>
+              </label>
+            </div>
+            <button class="delivery-nav-btn" aria-label="See more dates">
+              <i class="ico ico-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- Time slot picker -->
+        <h3 class="t-title-sm" style="margin-bottom:0.75rem;">Choose a time slot</h3>
+        <fieldset class="toggle-group" data-aods="radio-button-group" style="border:0; padding:0;">
+          <legend class="visually-hidden">Choose your delivery time</legend>
+          <label class="toggle-item" data-aods="radio-button">
+            <input type="radio" name="delivery-slot" value="am" checked>
+            <div class="toggle-item-body">
+              <div class="toggle-item-label">Morning — 8am to 1pm</div>
+              <div class="toggle-item-sub">Free · 5-hour window</div>
+            </div>
+            <span class="tag tag-success" style="flex-shrink:0; align-self:center;">FREE</span>
+          </label>
+          <label class="toggle-item" data-aods="radio-button">
+            <input type="radio" name="delivery-slot" value="pm">
+            <div class="toggle-item-body">
+              <div class="toggle-item-label">Afternoon — 1pm to 6pm</div>
+              <div class="toggle-item-sub">Free · 5-hour window</div>
+            </div>
+            <span class="tag tag-success" style="flex-shrink:0; align-self:center;">FREE</span>
+          </label>
+          <label class="toggle-item" data-aods="radio-button">
+            <input type="radio" name="delivery-slot" value="eve">
+            <div class="toggle-item-body">
+              <div class="toggle-item-label">Evening — 6pm to 9pm</div>
+              <div class="toggle-item-sub">Named 3-hour window</div>
+            </div>
+            <span style="flex-shrink:0; align-self:center; font-weight:600; font-size:0.875rem; color:var(--type-primary);">£5.99</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <!-- Installation add-ons -->
+      <div class="card" data-aods="card" style="margin-bottom:1.5rem;">
+        <h2 class="t-title" style="margin-bottom:0.25rem;">Add to your delivery</h2>
+        <p class="t-body-sm t-secondary" style="margin-bottom:1rem;">Optional extras carried out by our AO team on the day.</p>
+        <div class="toggle-group" data-aods="checkbox-group">
+          <label class="toggle-item" data-aods="checkbox">
+            <input type="checkbox" value="install" checked>
+            <div class="toggle-item-body">
+              <div class="toggle-item-label">Professional installation</div>
+              <div class="toggle-item-sub">Connect, level, and test — from £69</div>
+            </div>
+          </label>
+          <label class="toggle-item" data-aods="checkbox">
+            <input type="checkbox" value="recycle">
+            <div class="toggle-item-body">
+              <div class="toggle-item-label">Recycle your old appliance</div>
+              <div class="toggle-item-sub">We'll take it away responsibly — £25</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- AO Five Star membership upsell -->
+      <div class="membership-card" style="margin-bottom:1.5rem;">
+        <span class="tag" style="background:var(--brand-primary-base); color:var(--brand-primary-dark); border-color:var(--brand-primary-base); margin-bottom:0.75rem;"><i class="ico ico-five-star-membership" aria-hidden="true"></i> AO Five Star</span>
+        <h2 class="t-title-lg" style="color:#fff; margin-bottom:0.375rem;">Save more every delivery</h2>
+        <p style="font-size:0.875rem; color:rgba(255,255,255,0.75); margin-bottom:1rem; position:relative; z-index:1;">
+          Free evening slots, priority delivery windows, and exclusive member prices. £8.99/month, cancel anytime.
+        </p>
+        <div style="display:flex; gap:0.75rem; position:relative; z-index:1;">
+          <button class="btn btn-primary btn-sm" data-aods="button">Add membership</button>
+          <button class="btn btn-sm" style="background:transparent; color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.3);" data-aods="button">Learn more</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-lg btn-full" data-aods="button" id="btn-step1">Continue to contact details</button>
+    </div>
+
+    <!-- ────────────────────────────────────────
+         STEP 2: CONTACT DETAILS
+    ──────────────────────────────────────── -->
+    <div id="panel-2" class="step-panel" role="tabpanel" aria-labelledby="tab-2">
+
+      <div class="notice notice-info" role="note" data-aods="notice" style="margin-bottom:1.5rem;">
+        <i class="ico ico-info notice-icon" aria-hidden="true"></i>
+        <div class="notice-content">
+          <strong class="notice-title">Why we need your details</strong>
+          <span class="notice-body">We'll send your delivery confirmation and 1-hour window text to these contacts.</span>
+        </div>
+      </div>
+
+      <div class="card" data-aods="card" style="margin-bottom:1.5rem;">
+        <h2 class="t-title" style="margin-bottom:1.25rem;">Your details</h2>
+        <div class="section-gap">
+          <div class="form-row">
+            <div class="field" data-aods="field">
+              <label class="field-label field-label-required" for="first-name">First name</label>
+              <input class="field-input is-success" id="first-name" type="text" value="Sarah" autocomplete="given-name">
+            </div>
+            <div class="field" data-aods="field">
+              <label class="field-label field-label-required" for="last-name">Last name</label>
+              <input class="field-input is-success" id="last-name" type="text" value="Mitchell" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="field" data-aods="field">
+            <label class="field-label field-label-required" for="email-addr">Email address</label>
+            <input class="field-input is-success" id="email-addr" type="email" value="sarah@example.com" autocomplete="email">
+            <p class="field-msg is-success">✓ We'll send your order confirmation here.</p>
+          </div>
+          <div class="field" data-aods="field">
+            <label class="field-label field-label-required" for="phone-num">Mobile number</label>
+            <input class="field-input is-error" id="phone-num" type="tel" value="07700" aria-invalid="true" aria-describedby="phone-msg" autocomplete="tel">
+            <p class="field-msg is-error" id="phone-msg">Enter a valid UK mobile number so we can text your delivery window.</p>
+          </div>
+          <div class="field" data-aods="field">
+            <label class="field-label" for="delivery-notes">Delivery notes <span style="color:var(--type-tertiary); font-weight:400;">(optional)</span></label>
+            <textarea class="field-input" id="delivery-notes" rows="3" placeholder="e.g. Leave with neighbour at No.16 if out, or access code for gate"></textarea>
+            <p class="field-msg is-helper">Seen only by our delivery driver.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketing preferences -->
+      <div class="card" data-aods="card" style="margin-bottom:1.5rem;">
+        <h2 class="t-title" style="margin-bottom:0.25rem;">Stay in the loop</h2>
+        <p class="t-body-sm t-secondary" style="margin-bottom:1rem;">Get personalised deals and early access to sales. You can unsubscribe anytime.</p>
+        <div class="toggle-group" data-aods="checkbox-group">
+          <label class="toggle-item" data-aods="checkbox">
+            <input type="checkbox" value="email-mkt" checked>
+            <div class="toggle-item-body">
+              <div class="toggle-item-label">Email offers and inspiration</div>
+              <div class="toggle-item-sub">Weekly deals, new arrivals, and buying guides.</div>
+            </div>
+          </label>
+          <label class="toggle-item" data-aods="checkbox">
+            <input type="checkbox" value="sms-mkt">
+            <div class="toggle-item-body">
+              <div class="toggle-item-label">SMS flash sales</div>
+              <div class="toggle-item-sub">Time-limited deals sent direct to your phone.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <button class="btn btn-tertiary" data-aods="button" id="btn-back-1" style="flex-shrink:0;">← Back</button>
+        <button class="btn btn-primary btn-lg" data-aods="button" id="btn-step2" style="flex:1;">Continue to payment</button>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────────────
+         STEP 3: PAYMENT
+    ──────────────────────────────────────── -->
+    <div id="panel-3" class="step-panel" role="tabpanel" aria-labelledby="tab-3">
+
+      <div class="card" data-aods="card" style="margin-bottom:1.5rem;">
+        <h2 class="t-title" style="margin-bottom:1.25rem;">Choose how to pay</h2>
+        <fieldset class="toggle-group" data-aods="radio-button-group" style="border:0; padding:0; margin-bottom:1.5rem;">
+          <legend class="visually-hidden">Payment method</legend>
+          <label class="toggle-item" data-aods="radio-button" id="pm-card-label">
+            <input type="radio" name="payment-method" value="card" id="pm-card" checked onchange="showPaymentMethod(this.value)">
+            <div class="toggle-item-body">
+              <div class="toggle-item-label">Credit or debit card</div>
+              <div style="display:flex; gap:0.375rem; margin-top:0.25rem;">
+                <span class="payment-logo-badge" style="color:#1a1f71;">VISA</span>
+                <span class="payment-logo-badge" style="color:#eb001b; font-style:italic;">MC</span>
+                <span class="payment-logo-badge" style="color:#007bc1;">AMEX</span>
+              </div>
+            </div>
+          </label>
+          <label class="toggle-item" data-aods="radio-button">
+            <input type="radio" name="payment-method" value="paypal" onchange="showPaymentMethod(this.value)">
+            <div class="toggle-item-body">
+              <div class="toggle-item-label" style="color:#003087; font-family:Arial,sans-serif; letter-spacing:-0.5px;"><span style="color:#009cde;">Pay</span>Pal</div>
+              <div class="toggle-item-sub">You'll be redirected to PayPal to confirm</div>
+            </div>
+          </label>
+          <label class="toggle-item" data-aods="radio-button">
+            <input type="radio" name="payment-method" value="finance" onchange="showPaymentMethod(this.value)">
+            <div class="toggle-item-body">
+              <div class="toggle-item-label">AO Finance</div>
+              <div class="toggle-item-sub">0% interest available · Subject to status</div>
+            </div>
+          </label>
+        </fieldset>
+
+        <!-- Card form -->
+        <div id="pm-form-card" class="payment-method is-active">
+          <div class="section-gap">
+            <div class="field" data-aods="field">
+              <label class="field-label field-label-required" for="card-number">Card number</label>
+              <input class="field-input" id="card-number" type="text" placeholder="1234 5678 9012 3456" inputmode="numeric" autocomplete="cc-number" maxlength="19">
+            </div>
+            <div class="card-expiry-cvv">
+              <div class="field" data-aods="field">
+                <label class="field-label field-label-required" for="card-expiry">Expiry date</label>
+                <input class="field-input" id="card-expiry" type="text" placeholder="MM / YY" autocomplete="cc-exp" maxlength="7">
+              </div>
+              <div class="field" data-aods="field">
+                <label class="field-label field-label-required" for="card-cvv">
+                  Security code
+                  <span class="t-secondary" style="font-weight:400;">(CVV)</span>
+                </label>
+                <input class="field-input" id="card-cvv" type="text" placeholder="3 or 4 digits" inputmode="numeric" autocomplete="cc-csc" maxlength="4">
+              </div>
+            </div>
+            <div class="field" data-aods="field">
+              <label class="field-label field-label-required" for="card-name">Name on card</label>
+              <input class="field-input" id="card-name" type="text" placeholder="As it appears on your card" autocomplete="cc-name">
+            </div>
+            <div class="notice notice-info" role="note" data-aods="notice">
+              <i class="ico ico-secure notice-icon" aria-hidden="true"></i>
+              <div class="notice-content">
+                <strong class="notice-title">Your payment is secure</strong>
+                <span class="notice-body">Card details are encrypted and never stored on AO servers. Powered by Stripe.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PayPal form -->
+        <div id="pm-form-paypal" class="payment-method">
+          <div class="notice notice-info" role="note" data-aods="notice">
+            <i class="ico ico-info notice-icon" aria-hidden="true"></i>
+            <div class="notice-content">
+              <strong class="notice-title">You'll be redirected to PayPal</strong>
+              <span class="notice-body">After clicking "Place order" you'll be taken to PayPal to log in and confirm payment. Your order is only placed after you approve.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finance form -->
+        <div id="pm-form-finance" class="payment-method">
+          <div class="section-gap">
+            <div class="notice notice-warning" role="note" data-aods="notice">
+              <i class="ico ico-info notice-icon" aria-hidden="true"></i>
+              <div class="notice-content">
+                <strong class="notice-title">Finance is subject to status</strong>
+                <span class="notice-body">We'll run a soft credit check that won't affect your credit score. A full application follows if accepted.</span>
+              </div>
+            </div>
+            <div class="card card-highlight" data-aods="card" style="padding:1rem;">
+              <div class="flex-between" style="margin-bottom:0.5rem;">
+                <span class="t-body-sm" style="font-weight:600;">0% for 24 months</span>
+                <span class="tag tag-highlight">Most popular</span>
+              </div>
+              <p class="t-body-sm t-secondary">£24.13/month · No deposit · No interest</p>
+            </div>
+            <button class="btn btn-secondary btn-full" data-aods="button">Check your eligibility</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order breakdown accordion -->
+      <div class="card" data-aods="card" style="margin-bottom:1.5rem; padding:0;">
+        <div class="accordion" data-aods="accordion">
+          <div class="accordion-item" style="border-bottom:0;">
+            <button class="accordion-header" aria-expanded="false" aria-controls="acc-order">
+              <span>Review your order</span>
+              <i class="ico ico-chevron-down accordion-chevron" aria-hidden="true"></i>
+            </button>
+            <div id="acc-order" class="accordion-body" hidden style="padding-bottom:1.25rem;">
+              <div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--gray-20);">
+                <span>Bosch Series 6 9kg Washing Machine</span>
+                <strong>£549.00</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--gray-20);">
+                <span>Professional installation</span>
+                <strong>£69.00</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--gray-20);">
+                <span>Morning delivery (8am–1pm)</span>
+                <strong>Free</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0 0; font-size:1.125rem; font-family:'SmileyFace',Georgia,serif; font-weight:700; color:var(--type-primary);">
+                <span>Total</span>
+                <span>£618.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- T&Cs -->
+      <div style="margin-bottom:1.5rem;">
+        <label class="toggle-item" data-aods="checkbox" style="border:none; padding:0.5rem 0; background:transparent;">
+          <input type="checkbox" value="terms" id="terms">
+          <div class="toggle-item-body">
+            <span class="t-body-sm">I agree to the <a href="#" class="t-link-sm">Terms and Conditions</a> and confirm I have read the <a href="#" class="t-link-sm">Privacy Policy</a>.</span>
+          </div>
+        </label>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem;">
+        <button class="btn btn-tertiary" data-aods="button" id="btn-back-2" style="flex-shrink:0;">← Back</button>
+        <button class="btn btn-primary btn-lg" data-aods="button" id="btn-place-order" style="flex:1;">Place order · £618.00</button>
+      </div>
+
+      <!-- Trust row -->
+      <div class="trust-row">
+        <div class="trust-badge"><i class="ico ico-secure" aria-hidden="true"></i> Secure checkout</div>
+        <div class="trust-badge"><i class="ico ico-price-match-gbp" aria-hidden="true"></i> Price match guarantee</div>
+        <div class="trust-badge"><i class="ico ico-returns" aria-hidden="true"></i> Free 30-day returns</div>
+      </div>
+
+    </div>
+
+  </div><!-- /checkout-main -->
+
+  <!-- ════════════════════════════════════════════════════
+       SIDEBAR — ORDER SUMMARY
+  ════════════════════════════════════════════════════ -->
+  <aside class="checkout-sidebar">
+    <div class="card card-raised" data-aods="card">
+      <h2 class="t-title-sm" style="margin-bottom:1rem;">Order summary</h2>
+
+      <!-- Products -->
+      <div class="summary-product">
+        <div class="summary-product__image" style="display:flex; align-items:center; justify-content:center;" aria-hidden="true">
+          <i class="ico ico-washing-machine ico-lg" style="color:var(--type-primary);"></i>
+        </div>
+        <div class="summary-product__details">
+          <span class="summary-product__name">Bosch Series 6 9kg Washing Machine</span>
+          <span class="summary-product__qty">Qty: 1 · Energy A+++</span>
+        </div>
+        <span class="summary-product__price">£549.00</span>
+      </div>
+      <div class="summary-product">
+        <div class="summary-product__image" style="display:flex; align-items:center; justify-content:center;" aria-hidden="true">
+          <i class="ico ico-installation ico-lg" style="color:var(--type-primary);"></i>
+        </div>
+        <div class="summary-product__details">
+          <span class="summary-product__name">Professional installation</span>
+          <span class="summary-product__qty">Connect, level &amp; test</span>
+        </div>
+        <span class="summary-product__price">£69.00</span>
+      </div>
+
+      <!-- Line items -->
+      <div class="summary-lines">
+        <div class="summary-line">
+          <span class="summary-line__label">Subtotal</span>
+          <span class="summary-line__value">£618.00</span>
+        </div>
+        <div class="summary-line">
+          <span class="summary-line__label">Delivery</span>
+          <span class="summary-line__value" style="color:var(--action-primary-base); font-weight:600;">FREE</span>
+        </div>
+        <div class="summary-line summary-line--total">
+          <span class="summary-line__label">Total</span>
+          <span class="summary-line__value">£618.00</span>
+        </div>
+      </div>
+
+      <!-- Free delivery notice -->
+      <div class="notice notice-success" role="status" data-aods="notice" style="margin-top:1rem;">
+        <i class="ico ico-tick-circle notice-icon" aria-hidden="true"></i>
+        <div class="notice-content">
+          <strong class="notice-title">Free next-day delivery included</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust signals below summary on desktop -->
+    <div class="card" data-aods="card" style="margin-top:1rem; padding:1rem;">
+      <div style="display:flex; flex-direction:column; gap:0.625rem;">
+        <div style="display:flex; align-items:center; gap:0.625rem; font-size:0.8125rem; color:var(--type-secondary);">
+          <i class="ico ico-tick" style="color:var(--action-primary-base); font-size:1.125rem;" aria-hidden="true"></i>
+          <span><strong>AO 2-year guarantee</strong> included</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.625rem; font-size:0.8125rem; color:var(--type-secondary);">
+          <i class="ico ico-returns" style="color:var(--action-secondary-base); font-size:1.125rem;" aria-hidden="true"></i>
+          <span><strong>30-day returns</strong> — free, no fuss</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.625rem; font-size:0.8125rem; color:var(--type-secondary);">
+          <i class="ico ico-five-star-approved" style="color:var(--brand-primary-base); font-size:1.125rem;" aria-hidden="true"></i>
+          <span><strong>Rated Excellent</strong> on Trustpilot</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</div><!-- /checkout-grid -->
+</main>
+
+<!-- ─── Bottom sheet (Five Star decline reminder) ─────────── -->
+<div class="bottom-sheet-scrim" id="bs-scrim"></div>
+<div class="bottom-sheet" id="bs-membership" role="dialog" aria-modal="true" aria-labelledby="bs-heading">
+  <h2 id="bs-heading" class="t-title-lg" style="text-align:center; text-wrap:balance; margin-bottom:0.75rem;">Before you go — are you sure?</h2>
+  <p class="t-body t-secondary" style="text-align:center; margin-bottom:1.5rem; font-size:0.875rem;">
+    AO Five Star members get free evening slots and priority delivery — worth £8.99/month. Add it now for just £1 extra on today's order.
+  </p>
+  <button class="btn btn-primary btn-full" data-aods="button" id="bs-accept" style="margin-bottom:0.75rem;">Yes, add AO Five Star</button>
+  <button class="btn btn-tertiary btn-full" data-aods="button" id="bs-decline">No thanks, continue</button>
+</div>
+
+<script>
+// ─── Step navigation ───────────────────────────────────────
+const steps = [1, 2, 3];
+let currentStep = 1;
+
+function goToStep(n) {
+  steps.forEach(i => {
+    const tab = document.getElementById('tab-' + i);
+    const panel = document.getElementById('panel-' + i);
+    const isActive = i === n;
+    const isCompleted = i < n;
+
+    tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    tab.disabled = !(isActive || isCompleted);
+    tab.classList.toggle('steps__tab--completed', isCompleted);
+    if (isActive) {
+      tab.setAttribute('aria-current', 'step');
+    } else {
+      tab.removeAttribute('aria-current');
+    }
+    panel.classList.toggle('is-active', isActive);
+  });
+  currentStep = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showConfirmation() {
+  document.getElementById('checkout-grid').style.display = 'none';
+  document.querySelector('.steps-wrap').style.display = 'none';
+  document.getElementById('panel-confirm').classList.add('is-active');
+}
+
+document.getElementById('btn-step1').addEventListener('click', () => goToStep(2));
+document.getElementById('btn-step2').addEventListener('click', () => goToStep(3));
+document.getElementById('btn-back-1').addEventListener('click', () => goToStep(1));
+document.getElementById('btn-back-2').addEventListener('click', () => goToStep(2));
+
+// Tab click (completed steps)
+['tab-1','tab-2','tab-3'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function() {
+    const n = parseInt(this.dataset.step);
+    if (n < currentStep) goToStep(n);
+  });
+});
+
+// Place order → show bottom sheet (membership reminder)
+document.getElementById('btn-place-order').addEventListener('click', () => {
+  document.getElementById('bs-scrim').classList.add('is-open');
+  document.getElementById('bs-membership').classList.add('is-open');
+});
+document.getElementById('bs-scrim').addEventListener('click', closeSheet);
+document.getElementById('bs-decline').addEventListener('click', () => { closeSheet(); showConfirmation(); });
+document.getElementById('bs-accept').addEventListener('click', () => { closeSheet(); showConfirmation(); });
+
+function closeSheet() {
+  document.getElementById('bs-scrim').classList.remove('is-open');
+  document.getElementById('bs-membership').classList.remove('is-open');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheet();
+});
+
+// ─── Payment method switcher ───────────────────────────────
+function showPaymentMethod(val) {
+  ['card','paypal','finance'].forEach(m => {
+    document.getElementById('pm-form-' + m).classList.toggle('is-active', m === val);
+  });
+}
+
+// ─── Accordion toggle ──────────────────────────────────────
+document.querySelectorAll('.accordion-header').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    const body = document.getElementById(btn.getAttribute('aria-controls'));
+    if (body) body.hidden = expanded;
+  });
+});
+
+// ─── Card number formatting ────────────────────────────────
+const cardInput = document.getElementById('card-number');
+if (cardInput) {
+  cardInput.addEventListener('input', () => {
+    let v = cardInput.value.replace(/\D/g,'').substring(0,16);
+    cardInput.value = v.replace(/(.{4})/g,'$1 ').trim();
+  });
+}
+</script>
+</body>
+</html>
