@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AO Interactive Checkout Example</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <!-- Strata Icons -->
+  <link rel="stylesheet" href="https://assets.ao.com/design-system/assets/icons/latest/strata-icons.css">
+
+  <style>
+    /* ============================================================
+       @font-face — SmileyFace + SmileyFace-Headline
+       ============================================================ */
+    @font-face {
+      font-family: 'SmileyFace-Headline';
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Headline.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Headline.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 100;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Light.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Light.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Regular.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Regular.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 500;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Medium.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Medium.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'SmileyFace';
+      font-weight: 700;
+      font-display: swap;
+      src: url('https://media.ao.com/fonts/smiley-face/SmileyFace-Bold.woff2') format('woff2'),
+           url('https://media.ao.com/fonts/smiley-face/SmileyFace-Bold.woff') format('woff');
+    }
+
+    /* ============================================================
+       :root — Design Tokens
+       ============================================================ */
+    :root {
+      /* Neutrals */
+      --gray-10: #f8f9fa;  --gray-20: #f0f2f2;  --gray-30: #e2e7e8;
+      --gray-40: #d6dddf;  --gray-50: #c1c7c9;  --gray-60: #abb1b4;
+      --gray-70: #727677;  --gray-80: #595d5e;  --gray-90: #3f4344;  --gray-100: #212121;
+
+      /* Brand green */
+      --brand-primary-base: #12c35a;  --brand-primary-light: #befcc8;  --brand-primary-dark: #02422b;
+
+      /* Typography */
+      --type-primary: #011f44;  --type-secondary: #212121;  --type-tertiary: #595d5e;
+      --shadow-overlay: #011630;
+
+      /* Action — primary (green) */
+      --action-primary-base: #00893e;  --action-primary-hover: #00560b;
+      --action-primary-focus: #00893e;  --action-primary-active: #003d00;
+      --action-primary-contrast: #ffffff;  --action-primary-glow: #12c35a;
+
+      /* Action — secondary (blue) */
+      --action-secondary-base: #0564c2;  --action-secondary-hover: #00318f;
+      --action-secondary-focus: #0564c2;  --action-secondary-active: #001876;
+      --action-secondary-contrast: #ffffff;  --action-secondary-glow: #40a1f8;
+
+      /* UI surface groups */
+      --ui-core-base: #ffffff;       --ui-core-contrast: #212121;       --ui-core-accent: #d6dddf;
+      --ui-neutral-base: #f0f2f2;    --ui-neutral-contrast: #212121;    --ui-neutral-accent: #abb1b4;
+      --ui-highlight-base: #edf2ff;  --ui-highlight-contrast: #00318f;  --ui-highlight-accent: #00318f;
+      --ui-success-base: #f4fce3;    --ui-success-contrast: #02422b;    --ui-success-accent: #00893e;
+      --ui-warning-base: #fff4e6;    --ui-warning-contrast: #ad5a00;    --ui-warning-accent: #ff9e36;
+      --ui-error-base: #fff0f6;      --ui-error-contrast: #b50016;      --ui-error-accent: #b50016;
+
+      /* Notice surfaces */
+      --notice-warning-bg: #ffe3c2;
+      --notice-success-bg: #befcc8;
+      --notice-error-bg: #ffd8d2;
+
+      /* Radius */
+      --radius-xs: 4px;  --radius-sm: 8px;  --radius-md: 16px;
+      --radius-xl: 24px; --radius-2xl: 40px;
+
+      /* Shadows */
+      --shadow:    0 1px 3px rgba(1,22,48,0.08), 0 1px 2px rgba(1,22,48,0.05);
+      --shadow-md: 0 4px 8px rgba(1,22,48,0.10), 0 2px 4px rgba(1,22,48,0.06);
+      --shadow-lg: 0 10px 28px rgba(1,22,48,0.13), 0 4px 8px rgba(1,22,48,0.07);
+    }
+
+    /* ============================================================
+       Reset & Body Styles
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root { color-scheme: light; }
+
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background: var(--ui-core-base);
+      color: var(--type-secondary);
+      font-size: 1rem;
+      line-height: 1.625;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       AODS Typography Rules
+       ============================================================ */
+    .t-display-headline {
+      font-family: 'SmileyFace-Headline', Georgia, serif;
+      font-weight: 800;
+      font-size: 2.5rem;
+      line-height: 1.0;
+      color: var(--type-primary);
+    }
+    .t-display-lg {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: var(--type-primary);
+    }
+    .t-display {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      color: var(--type-primary);
+    }
+    .t-title-lg {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--type-primary);
+    }
+    .t-title {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: var(--type-primary);
+    }
+    .t-title-sm {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.25;
+      color: var(--type-primary);
+    }
+    .t-cta {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .t-body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.625;
+    }
+    .t-body-sm {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.625;
+    }
+    .t-caption {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.75rem;
+      line-height: 1.625;
+      color: var(--type-tertiary);
+    }
+    .t-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.625;
+      text-decoration: none;
+      color: var(--action-secondary-base);
+    }
+    .t-link-sm {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.625;
+      text-decoration: none;
+      color: var(--action-secondary-base);
+    }
+    .t-secondary {
+      color: var(--type-tertiary);
+    }
+
+    .t-link:hover, .t-link-sm:hover {
+      text-decoration: underline;
+    }
+
+    /* ============================================================
+       Component Styles — Buttons
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.875rem 1.5rem; border-radius: var(--radius-sm);
+      font-family: 'SmileyFace', Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap; text-decoration: none;
+      transition: background 150ms, color 150ms, border-color 150ms, box-shadow 150ms, transform 150ms;
+    }
+    .btn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(5,100,194,0.15);
+      border-color: var(--action-secondary-base);
+      outline: none;
+    }
+    .btn:active:not(:disabled):not(.is-disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--action-primary-base);
+      color: var(--action-primary-contrast);
+      border-color: var(--action-primary-base);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--action-primary-hover);
+      border-color: var(--action-primary-hover);
+    }
+    .btn-primary:active:not(:disabled) {
+      background: var(--action-primary-active);
+      border-color: var(--action-primary-active);
+    }
+    .btn-primary:disabled {
+      background: var(--gray-30);
+      color: var(--gray-70);
+      border-color: var(--gray-30);
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--action-secondary-base);
+      border-color: var(--action-secondary-base);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--ui-highlight-base);
+      border-color: var(--action-secondary-hover);
+      color: var(--action-secondary-hover);
+    }
+    .btn-secondary:active:not(:disabled) {
+      background: var(--ui-highlight-base);
+      border-color: var(--action-secondary-active);
+      color: var(--action-secondary-active);
+    }
+    .btn-secondary:disabled {
+      background: var(--gray-30);
+      color: var(--gray-70);
+      border-color: var(--gray-30);
+      cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ============================================================
+       Component Styles — Cards, Fields, Notices
+       ============================================================ */
+    .card {
+      background: var(--ui-core-base);
+      border: 1px solid var(--gray-40);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+    .card-raised {
+      box-shadow: var(--shadow-md);
+    }
+    .card-divider {
+      height: 1px;
+      background: var(--gray-30);
+      margin: 1.25rem -1.5rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    .field-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--type-secondary);
+    }
+    .field-label-required::after {
+      content: ' *';
+      color: var(--ui-error-accent);
+    }
+    .field-input {
+      height: 48px;
+      padding: 0 0.875rem;
+      border: 1px solid var(--gray-50);
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      color: var(--type-secondary);
+      background: var(--ui-core-base);
+      outline: none;
+      width: 100%;
+      transition: border-color 150ms, box-shadow 150ms;
+    }
+    .field-input::placeholder {
+      color: var(--gray-60);
+    }
+    .field-input:focus-visible {
+      border-color: var(--action-secondary-base);
+      box-shadow: 0 0 0 3px rgba(5,100,194,0.15);
+    }
+    .field-input.is-error {
+      border-color: var(--ui-error-accent);
+      background: var(--ui-error-base);
+    }
+    .field-input.is-success {
+      border-color: var(--ui-success-accent);
+      background: var(--ui-success-base);
+    }
+    .field-msg {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      margin-top: 0.125rem;
+    }
+    .field-msg.is-error {
+      color: var(--ui-error-contrast);
+    }
+    .field-msg.is-success {
+      color: var(--ui-success-contrast);
+    }
+    .field-msg.is-helper {
+      color: var(--type-tertiary);
+    }
+
+    .field-select-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .field-select-wrap::after {
+      content: '';
+      pointer-events: none;
+      position: absolute;
+      right: 0.875rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--gray-70);
+    }
+    select.field-input {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 2.5rem;
+    }
+
+    .notice {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      line-height: 1.625;
+      margin-bottom: 1rem;
+    }
+    .notice-icon {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .notice-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+    .notice-title {
+      font-weight: 700;
+      color: var(--type-primary);
+    }
+    .notice-body {
+      font-weight: 400;
+      color: var(--type-tertiary);
+    }
+    .notice-info {
+      background: var(--ui-highlight-base);
+      color: var(--type-secondary);
+    }
+    .notice-info .notice-icon {
+      color: var(--action-secondary-base);
+    }
+    .notice-success {
+      background: var(--notice-success-bg);
+      color: var(--type-secondary);
+    }
+    .notice-success .notice-icon {
+      color: var(--action-primary-base);
+    }
+    .notice-error {
+      background: var(--notice-error-bg);
+      color: var(--type-secondary);
+    }
+    .notice-error .notice-icon {
+      color: var(--ui-error-accent);
+    }
+
+    /* ============================================================
+       Toggle Groups (Radios & Checkboxes)
+       ============================================================ */
+    .toggle-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .toggle-group--inline {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .toggle-group--inline > .toggle-item {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .toggle-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-50);
+      background: var(--ui-core-base);
+      cursor: pointer;
+      transition: border-color 150ms, background 150ms, box-shadow 150ms;
+    }
+    .toggle-item input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      border: 2px solid var(--gray-50);
+      background: var(--ui-core-base);
+      cursor: pointer;
+      transition: border-color 150ms, background 150ms;
+    }
+    .toggle-item input[type="radio"] {
+      border-radius: 50%;
+    }
+    .toggle-item input[type="checkbox"] {
+      border-radius: var(--radius-xs);
+    }
+    .toggle-item input:checked {
+      border-color: var(--action-secondary-base);
+      background: var(--action-secondary-base);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 11.5L3 8l1-1 2.5 2.5 5-5 1 1z' fill='white'/%3E%3C/svg%3E");
+      background-size: 14px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .toggle-item input[type="radio"]:checked {
+      background-image: none;
+      box-shadow: inset 0 0 0 4px var(--ui-core-base);
+    }
+    .toggle-item input:focus-visible {
+      box-shadow: 0 0 0 3px rgba(5,100,194,0.15);
+      border-color: var(--action-secondary-base);
+      outline: none;
+    }
+    .toggle-item-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+      flex: 1;
+      min-width: 0;
+    }
+    .toggle-item-label {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--type-secondary);
+    }
+    .toggle-item-sub {
+      font-size: 0.8125rem;
+      color: var(--type-tertiary);
+    }
+    .toggle-item-line {
+      display: block;
+    }
+    .toggle-item:hover {
+      border-color: var(--gray-60);
+      background: var(--gray-10);
+    }
+    .toggle-item:has(:checked) {
+      border-color: var(--action-secondary-base);
+      background: color-mix(in srgb, var(--action-secondary-base) 8%, white);
+    }
+    .toggle-item:has(:checked) .toggle-item-label {
+      color: var(--type-primary);
+    }
+
+    /* ============================================================
+       Layout Grid
+       ============================================================ */
+    .checkout-header {
+      background: var(--ui-core-base);
+      border-bottom: 1px solid var(--gray-30);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-checkout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+    }
+    .nav-logo {
+      font-size: 2rem;
+      color: var(--action-primary-base);
+      text-decoration: none;
+    }
+    .nav-checkout-center {
+      text-align: center;
+      display: none;
+    }
+    .nav-checkout-phone {
+      font-size: 0.875rem;
+      color: var(--type-secondary);
+    }
+    .nav-checkout-sub {
+      font-size: 0.75rem;
+      color: var(--type-tertiary);
+    }
+    .nav-checkout-icons {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    .nav-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--type-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .nav-icon-img {
+      font-size: 1.25rem;
+      margin-bottom: 0.125rem;
+    }
+    .nav-accent {
+      height: 4px;
+      background: var(--brand-primary-base);
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .nav-checkout-center {
+        display: block;
+      }
+    }
+
+    /* Step navigator */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 16px;
+      background-color: var(--ui-core-base);
+    }
+    .steps__tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border: none;
+      background-color: var(--gray-20);
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--type-tertiary);
+      cursor: not-allowed;
+      text-decoration: none;
+      clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 0% 100%, 10px 50%);
+    }
+    .steps__tab:first-child {
+      clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 0% 100%);
+      padding-left: 12px;
+    }
+    .steps__tab:last-child {
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 10px 50%);
+      padding-right: 12px;
+    }
+    .steps__tab[aria-selected="true"] {
+      background-color: var(--action-secondary-base);
+      color: var(--action-secondary-contrast);
+      cursor: pointer;
+    }
+    .steps__tab--completed {
+      background-color: var(--ui-highlight-base);
+      color: var(--action-secondary-base);
+      cursor: pointer;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+    }
+    .checkout-main {
+      min-width: 0;
+    }
+    .checkout-sidebar {
+      min-width: 0;
+    }
+
+    @media (min-width: 900px) {
+      .checkout-grid {
+        grid-template-columns: 3fr 2fr;
+        gap: 2.5rem;
+        padding: 2.5rem 2rem;
+      }
+      .checkout-sidebar {
+        position: sticky;
+        top: 100px;
+        align-self: start;
+      }
+    }
+
+    /* Panels visibility */
+    .step-panel {
+      display: none;
+    }
+    .step-panel.is-active {
+      display: block;
+    }
+
+    /* ============================================================
+       Delivery Calendar
+       ============================================================ */
+    .delivery-day-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .delivery-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex: 1;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .delivery-pills::-webkit-scrollbar {
+      display: none;
+    }
+    .delivery-pills .toggle-item {
+      flex: 1 0 0;
+      min-width: 5.5rem;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0.75rem 0.5rem;
+      scroll-snap-align: start;
+    }
+    .delivery-pills .toggle-item input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .delivery-pills .toggle-item-body {
+      align-items: center;
+    }
+
+    .delivery-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      flex-shrink: 0;
+      background: var(--ui-highlight-base);
+      border: 1px solid var(--action-secondary-base);
+      border-radius: var(--radius-sm);
+      color: var(--action-secondary-base);
+      cursor: pointer;
+      transition: background 150ms, color 150ms;
+    }
+    .delivery-nav-btn:hover {
+      background: var(--action-secondary-base);
+      color: #fff;
+    }
+
+    /* ============================================================
+       Sidebar Summaries
+       ============================================================ */
+    .summary-product {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+    .summary-product__image {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-xs);
+      object-fit: contain;
+      background: var(--gray-10);
+      border: 1px solid var(--gray-30);
+    }
+    .summary-product__details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .summary-product__name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--type-primary);
+    }
+    .summary-product__qty {
+      font-size: 0.75rem;
+      color: var(--type-tertiary);
+    }
+    .summary-product__price {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--type-primary);
+    }
+
+    .summary-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+    .summary-line__label {
+      color: var(--type-tertiary);
+    }
+    .summary-line__value {
+      font-weight: 500;
+      color: var(--type-secondary);
+    }
+    .summary-line--total {
+      font-size: 1.125rem;
+      border-top: 1px solid var(--gray-30);
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+    .summary-line--total .summary-line__label {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      color: var(--type-primary);
+    }
+    .summary-line--total .summary-line__value {
+      font-family: 'SmileyFace', Georgia, serif;
+      font-weight: 700;
+      color: var(--type-primary);
+      font-size: 1.25rem;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(1, 31, 68, 0.15);
+      border-top-color: var(--action-secondary-base);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+    .spinner-sm {
+      width: 16px;
+      height: 16px;
+      border-width: 2px;
+    }
+    .spinner-white {
+      border-top-color: #fff;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Visually hidden label helper */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ============================================================
+       Order Confirmation screen
+       ============================================================ */
+    .confirmation-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem;
+      display: none;
+    }
+    .confirm-hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .confirm-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--ui-success-base);
+      border: 2px solid var(--brand-primary-base);
+      color: var(--action-primary-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1rem;
+    }
+    .confirm-number {
+      display: inline-block;
+      background: var(--gray-10);
+      border: 1px solid var(--gray-40);
+      border-radius: 20px;
+      padding: 0.35rem 0.875rem;
+      font-size: 0.8125rem;
+      color: var(--type-tertiary);
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Checkout Header -->
+  <header class="checkout-header" data-aods="nav">
+    <div class="nav-checkout">
+      <a href="#" class="nav-logo" aria-label="AO Home">
+        <i class="ico ico-ao-logo" aria-hidden="true"></i>
+      </a>
+      <div class="nav-checkout-center">
+        <p class="nav-checkout-phone"><strong>0161 470 1600</strong> Open weekdays <strong>8am – 7pm</strong>, weekends <strong>8am – 5pm</strong></p>
+        <p class="nav-checkout-sub">We're here to help. Calls charged at standard rate, even on mobile</p>
+      </div>
+      <div class="nav-checkout-icons">
+        <a href="#" class="nav-icon" aria-label="Help">
+          <i class="ico ico-call nav-icon-img" aria-hidden="true"></i>
+          <span class="nav-icon-label">Help</span>
+        </a>
+        <a href="#" class="nav-icon" aria-label="Basket, 1 item">
+          <i class="ico ico-basket nav-icon-img" aria-hidden="true"></i>
+          <span class="nav-icon-label">Basket</span>
+        </a>
+      </div>
+    </div>
+    <div class="nav-accent"></div>
+  </header>
+
+  <!-- Step Navigator (Progress Indicator) -->
+  <nav class="steps" id="steps-nav" role="tablist" aria-label="Checkout steps">
+    <button class="steps__tab" role="tab" id="tab-delivery" aria-selected="true" aria-current="step" aria-controls="panel-delivery">
+      <span class="steps__tab-label">Delivery</span>
+    </button>
+    <button class="steps__tab" role="tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact">
+      <span class="steps__tab-label">Contact</span>
+    </button>
+    <button class="steps__tab" role="tab" id="tab-payment" aria-selected="false" aria-controls="panel-payment">
+      <span class="steps__tab-label">Payment</span>
+    </button>
+  </nav>
+
+  <!-- Main Checkout Grid -->
+  <main class="checkout-grid" id="checkout-main-grid">
+    
+    <!-- Main Form Panel Column -->
+    <div class="checkout-main">
+
+      <!-- ============================================================
+           Step 1: Delivery Information Panel
+           ============================================================ -->
+      <section id="panel-delivery" class="step-panel is-active" role="tabpanel" aria-labelledby="tab-delivery">
+        
+        <!-- Postcode Finder Section -->
+        <div id="section-address-lookup" class="card card-raised" style="margin-bottom: 1.5rem;">
+          <h2 class="t-title-lg" style="margin-bottom: 0.75rem;">Delivery address</h2>
+          <p class="t-body-sm t-secondary" style="margin-bottom: 1rem;">Find where we should deliver your new appliance.</p>
+
+          <!-- Address lookup phase -->
+          <div id="address-phase-lookup">
+            <div class="field" data-aods="field">
+              <label class="field-label field-label-required" for="lookup-postcode">Enter UK Postcode</label>
+              <input type="text" id="lookup-postcode" class="field-input" placeholder="e.g. M1 1AA" autocomplete="postal-code">
+              <p class="field-msg is-helper">We deliver to all mainland UK postcodes.</p>
+              <p class="field-msg is-error" id="lookup-postcode-error" style="display: none;"></p>
+            </div>
+            
+            <button type="button" class="btn btn-secondary" id="btn-lookup-postcode" style="margin-top: 0.5rem;">
+              <span id="btn-lookup-text">Find address</span>
+            </button>
+          </div>
+
+          <!-- Address select phase -->
+          <div id="address-phase-select" style="display: none;">
+            <div class="field" data-aods="field">
+              <label class="field-label field-label-required" for="address-select">Select your address</label>
+              <div class="field-select-wrap">
+                <select id="address-select" class="field-input">
+                  <option value="">Select address from list</option>
+                  <option value="1">1 Maple Close, Manchester, M14 5RQ</option>
+                  <option value="2">14 Maple Close, Manchester, M14 5RQ</option>
+                  <option value="3">28 Maple Close, Manchester, M14 5RQ</option>
+                </select>
+              </div>
+              <p class="field-msg is-error" id="address-select-error" style="display: none;"></p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center; margin-top: 1rem;">
+              <button type="button" class="btn btn-primary" id="btn-confirm-address">Confirm address</button>
+              <a href="#" class="t-link-sm" id="btn-change-postcode">Change postcode</a>
+            </div>
+          </div>
+
+          <!-- Address confirmed phase -->
+          <div id="address-phase-confirmed" style="display: none;">
+            <div class="notice notice-success">
+              <i class="ico ico-tick-circle notice-icon" aria-hidden="true"></i>
+              <div class="notice-content">
+                <strong class="notice-title">Address selected</strong>
+                <span class="notice-body" id="confirmed-address-text">14 Maple Close, Manchester, M14 5RQ</span>
+              </div>
+            </div>
+            <a href="#" class="t-link-sm" id="btn-amend-address">Edit address</a>
+          </div>
+
+        </div>
+
+        <!-- Date and Time Picker Section -->
+        <div id="section-delivery-date" class="card card-raised" style="margin-bottom: 1.5rem; opacity: 0.5; pointer-events: none;">
+          <h2 class="t-title-lg" style="margin-bottom: 0.75rem;">Choose your delivery day</h2>
+          <p class="t-body-sm t-secondary" style="margin-bottom: 1rem;">Select a date that is convenient for you.</p>
+
+          <!-- Day pills row -->
+          <fieldset data-aods="radio-button-group" style="border: 0;">
+            <legend class="visually-hidden">Choose a delivery day</legend>
+            <div class="delivery-day-row">
+              <div class="delivery-pills" id="delivery-pills-container">
+                <label class="toggle-item" data-aods="radio-button">
+                  <input type="radio" name="delivery-day" value="Thu 25 Jun" data-price="0">
+                  <div class="toggle-item-body">
+                    <strong class="toggle-item-line">Thu</strong>
+                    <span class="toggle-item-line toggle-item-sub">25 Jun</span>
+                    <strong class="toggle-item-line delivery-price">FREE</strong>
+                  </div>
+                </label>
+                <label class="toggle-item" data-aods="radio-button">
+                  <input type="radio" name="delivery-day" value="Fri 26 Jun" data-price="0">
+                  <div class="toggle-item-body">
+                    <strong class="toggle-item-line">Fri</strong>
+                    <span class="toggle-item-line toggle-item-sub">26 Jun</span>
+                    <strong class="toggle-item-line delivery-price">FREE</strong>
+                  </div>
+                </label>
+                <label class="toggle-item" data-aods="radio-button">
+                  <input type="radio" name="delivery-day" value="Sat 27 Jun" data-price="3.99">
+                  <div class="toggle-item-body">
+                    <strong class="toggle-item-line">Sat</strong>
+                    <span class="toggle-item-line toggle-item-sub">27 Jun</span>
+                    <strong class="toggle-item-line delivery-price">£3.99</strong>
+                  </div>
+                </label>
+                <label class="toggle-item" data-aods="radio-button">
+                  <input type="radio" name="delivery-day" value="Sun 28 Jun" data-price="3.99">
+                  <div class="toggle-item-body">
+                    <strong class="toggle-item-line">Sun</strong>
+                    <span class="toggle-item-line toggle-item-sub">28 Jun</span>
+                    <strong class="toggle-item-line delivery-price">£3.99</strong>
+                  </div>
+                </label>
+                <label class="toggle-item" data-aods="radio-button">
+                  <input type="radio" name="delivery-day" value="Mon 29 Jun" data-price="0">
+                  <div class="toggle-item-body">
+                    <strong class="toggle-item-line">Mon</strong>
+                    <span class="toggle-item-line toggle-item-sub">29 Jun</span>
+                    <strong class="toggle-item-line delivery-price">FREE</strong>
+                  </div>
+                </label>
+              </div>
+              <button type="button" class="delivery-nav-btn" aria-label="More days" id="btn-slide-calendar">
+                <i class="ico ico-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Time slot picker -->
+          <div id="time-slot-picker" style="display: none; margin-top: 1rem;">
+            <fieldset data-aods="radio-button-group" style="border: 0;">
+              <legend class="field-label" style="margin-bottom: 0.5rem;">Select delivery time slot</legend>
+              <div class="toggle-group">
+                <label class="toggle-item" data-aods="radio-button">
+                  <input type="radio" name="delivery-time" value="Standard All Day (8am - 6pm)" data-price-add="0" checked>
+                  <div class="toggle-item-body">
+                    <div class="toggle-item-label">Standard All Day (8am – 6pm)</div>
+                    <div class="toggle-item-sub">Free standard delivery slot</div>
+                  </div>
+                </label>
+                <label class="toggle-item" data-aods="radio-button">
+                  <input type="radio" name="delivery-time" value="Morning Slot (8am - 12pm)" data-price-add="5.99">
+                  <div class="toggle-item-body">
+                    <div class="toggle-item-label">Morning Slot (8am – 12pm)</div>
+                    <div class="toggle-item-sub">+£5.99 additional charge</div>
+                  </div>
+                </label>
+                <label class="toggle-item" data-aods="radio-button">
+                  <input type="radio" name="delivery-time" value="Afternoon Slot (12pm - 6pm)" data-price-add="5.99">
+                  <div class="toggle-item-body">
+                    <div class="toggle-item-label">Afternoon Slot (12pm – 6pm)</div>
+                    <div class="toggle-item-sub">+£5.99 additional charge</div>
+                  </div>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div style="margin-top: 1.5rem;" id="delivery-submit-wrap">
+            <button type="button" class="btn btn-primary" id="btn-delivery-continue" disabled>
+              Continue to contact details
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ============================================================
+           Step 2: Contact Details Panel
+           ============================================================ -->
+      <section id="panel-contact" class="step-panel" role="tabpanel" aria-labelledby="tab-contact">
+        
+        <div class="card card-raised">
+          <h2 class="t-title-lg" style="margin-bottom: 0.75rem;">Contact details</h2>
+          <p class="t-body-sm t-secondary" style="margin-bottom: 1.25rem;">We'll use these details to keep you updated on your delivery status.</p>
+
+          <div class="field" data-aods="field">
+            <label class="field-label field-label-required" for="contact-email">Email address</label>
+            <input type="email" id="contact-email" class="field-input" placeholder="e.g. name@example.com" autocomplete="email" required>
+            <p class="field-msg is-helper" id="contact-email-helper">For invoice and delivery status updates.</p>
+            <p class="field-msg is-error" id="contact-email-error" style="display: none;"></p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 100px 1fr; gap: 1rem; width: 100%;">
+            <div class="field" data-aods="field">
+              <label class="field-label field-label-required" for="contact-title">Title</label>
+              <div class="field-select-wrap">
+                <select id="contact-title" class="field-input" required>
+                  <option value="Mr">Mr</option>
+                  <option value="Mrs">Mrs</option>
+                  <option value="Ms">Ms</option>
+                  <option value="Miss">Miss</option>
+                  <option value="Dr">Dr</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" data-aods="field">
+              <label class="field-label field-label-required" for="contact-firstname">First name</label>
+              <input type="text" id="contact-firstname" class="field-input" autocomplete="given-name" required>
+              <p class="field-msg is-error" id="contact-firstname-error" style="display: none;"></p>
+            </div>
+          </div>
+
+          <div class="field" data-aods="field">
+            <label class="field-label field-label-required" for="contact-lastname">Last name</label>
+            <input type="text" id="contact-lastname" class="field-input" autocomplete="family-name" required>
+            <p class="field-msg is-error" id="contact-lastname-error" style="display: none;"></p>
+          </div>
+
+          <div class="field" data-aods="field">
+            <label class="field-label field-label-required" for="contact-phone">Mobile number</label>
+            <input type="tel" id="contact-phone" class="field-input" placeholder="e.g. 07123 456789" autocomplete="tel" required>
+            <p class="field-msg is-helper" id="contact-phone-helper">So the driver can contact you on delivery day.</p>
+            <p class="field-msg is-error" id="contact-phone-error" style="display: none;"></p>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <button type="button" class="btn btn-primary" id="btn-contact-continue">
+            Continue to payment
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ============================================================
+           Step 3: Payment Panel
+           ============================================================ -->
+      <section id="panel-payment" class="step-panel" role="tabpanel" aria-labelledby="tab-payment">
+        
+        <div class="card card-raised">
+          <h2 class="t-title-lg" style="margin-bottom: 0.75rem;">Payment method</h2>
+          <p class="t-body-sm t-secondary" style="margin-bottom: 1.25rem;">Choose how you want to pay securely.</p>
+
+          <fieldset data-aods="radio-button-group" style="border: 0; margin-bottom: 1.5rem;">
+            <legend class="visually-hidden">Choose payment method</legend>
+            <div class="toggle-group" id="payment-options">
+              
+              <!-- Card Radio Option -->
+              <label class="toggle-item" data-aods="radio-button">
+                <input type="radio" name="payment-method" value="card" checked>
+                <div class="toggle-item-body">
+                  <div class="toggle-item-label">
+                    <i class="ico ico-card" aria-hidden="true" style="margin-right: 0.25rem;"></i> Credit or Debit Card
+                  </div>
+                  <div class="toggle-item-sub">Visa, Mastercard, American Express</div>
+                </div>
+              </label>
+
+              <!-- Card form details container -->
+              <div id="payment-card-details" style="padding: 1rem 0 0 2rem; display: block;">
+                <div class="field" data-aods="field">
+                  <label class="field-label field-label-required" for="card-num">Card number</label>
+                  <input type="text" id="card-num" class="field-input" placeholder="•••• •••• •••• ••••" autocomplete="cc-number">
+                  <p class="field-msg is-error" id="card-num-error" style="display: none;"></p>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div class="field" data-aods="field">
+                    <label class="field-label field-label-required" for="card-expiry">Expiry date</label>
+                    <input type="text" id="card-expiry" class="field-input" placeholder="MM/YY" autocomplete="cc-exp">
+                    <p class="field-msg is-error" id="card-expiry-error" style="display: none;"></p>
+                  </div>
+                  <div class="field" data-aods="field">
+                    <label class="field-label field-label-required" for="card-cvv">Security code (CVV)</label>
+                    <input type="password" id="card-cvv" class="field-input" placeholder="e.g. 123" autocomplete="cc-csc" maxlength="4">
+                    <p class="field-msg is-error" id="card-cvv-error" style="display: none;"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paypal Radio Option -->
+              <label class="toggle-item" data-aods="radio-button">
+                <input type="radio" name="payment-method" value="paypal">
+                <div class="toggle-item-body">
+                  <div class="toggle-item-label">PayPal</div>
+                  <div class="toggle-item-sub">Pay securely with your PayPal account</div>
+                </div>
+              </label>
+
+              <div id="payment-paypal-message" style="display: none; padding: 1rem 0 0 2rem;">
+                <div class="notice notice-info">
+                  <i class="ico ico-info notice-icon" aria-hidden="true"></i>
+                  <div class="notice-content">
+                    <span class="notice-body">You will be redirected to PayPal to complete your purchase securely.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AO Finance Option -->
+              <label class="toggle-item" data-aods="radio-button">
+                <input type="radio" name="payment-method" value="finance">
+                <div class="toggle-item-body">
+                  <div class="toggle-item-label">
+                    <i class="ico ico-finance-gbp" aria-hidden="true" style="margin-right: 0.25rem;"></i> AO Finance
+                  </div>
+                  <div class="toggle-item-sub">Spread the cost with flexible monthly payments</div>
+                </div>
+              </label>
+
+              <div id="payment-finance-details" style="display: none; padding: 1rem 0 0 2rem;">
+                <fieldset data-aods="radio-button-group" style="border: 0;">
+                  <legend class="field-label" style="margin-bottom: 0.5rem;">Select your terms</legend>
+                  <div class="toggle-group">
+                    <label class="toggle-item" data-aods="radio-button">
+                      <input type="radio" name="finance-terms" value="12m" checked>
+                      <div class="toggle-item-body">
+                        <div class="toggle-item-label">12 months interest-free</div>
+                        <div class="toggle-item-sub">£45.75 per month. 0% APR Representative.</div>
+                      </div>
+                    </label>
+                    <label class="toggle-item" data-aods="radio-button">
+                      <input type="radio" name="finance-terms" value="24m">
+                      <div class="toggle-item-body">
+                        <div class="toggle-item-label">24 months credit installment</div>
+                        <div class="toggle-item-sub">£25.80 per month. 19.9% APR Representative.</div>
+                      </div>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+            </div>
+          </fieldset>
+
+          <div class="card-divider"></div>
+
+          <!-- Billing address match toggle -->
+          <div class="field" data-aods="field" style="margin-bottom: 1.5rem;">
+            <label class="toggle-item" data-aods="checkbox">
+              <input type="checkbox" id="billing-match" checked>
+              <div class="toggle-item-body">
+                <div class="toggle-item-label">Billing address matches delivery address</div>
+                <div class="toggle-item-sub">14 Maple Close, Manchester, M14 5RQ</div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Terms acceptance -->
+          <div class="field" data-aods="field" style="margin-bottom: 1.5rem;">
+            <label class="toggle-item" data-aods="checkbox">
+              <input type="checkbox" id="terms-accept" required>
+              <div class="toggle-item-body">
+                <div class="toggle-item-label">I accept the Terms and Conditions</div>
+                <div class="toggle-item-sub">I confirm that I read the AO terms of sale.</div>
+              </div>
+            </label>
+            <p class="field-msg is-error" id="terms-accept-error" style="display: none;"></p>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="btn-place-order" style="padding: 1rem 1.5rem;">
+            <span id="btn-place-order-text">Place order and pay</span>
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Sidebar Column: Order Summary -->
+    <aside class="checkout-sidebar">
+      <div class="card card-raised">
+        <h2 class="t-title-lg" style="margin-bottom: 1rem;">Order summary</h2>
+
+        <!-- Line items -->
+        <div class="summary-product">
+          <div class="summary-product__image" aria-hidden="true" style="display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+            🫧
+          </div>
+          <div class="summary-product__details">
+            <span class="summary-product__name">Bosch Series 6 9kg Washing Machine</span>
+            <span class="summary-product__qty">Qty: 1 · White · 1400rpm</span>
+          </div>
+          <span class="summary-product__price">£549.00</span>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <!-- Price breakdowns -->
+        <div class="summary-lines">
+          <div class="summary-line">
+            <span class="summary-line__label">Subtotal</span>
+            <span class="summary-line__value">£549.00</span>
+          </div>
+          <div class="summary-line">
+            <span class="summary-line__label">Delivery</span>
+            <span class="summary-line__value" id="summary-delivery-charge">FREE</span>
+          </div>
+          <div class="summary-line" id="summary-line-slot" style="display: none;">
+            <span class="summary-line__label">Selected slot charge</span>
+            <span class="summary-line__value" id="summary-slot-charge">£5.99</span>
+          </div>
+
+          <div class="summary-line summary-line--total">
+            <span class="summary-line__label">Total</span>
+            <span class="summary-line__value" id="summary-total-price">£549.00</span>
+          </div>
+        </div>
+
+        <div class="notice notice-info" style="margin-top: 1rem;" id="delivery-indicator-notice">
+          <i class="ico ico-info notice-icon" aria-hidden="true"></i>
+          <div class="notice-content">
+            <span class="notice-body" id="delivery-indicator-text">Please select your delivery address to see dates.</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ============================================================
+       Order Confirmation / Receipt Screen (Hidden by default)
+       ============================================================ -->
+  <div class="confirmation-wrap" id="confirmation-screen">
+    <div class="confirm-hero">
+      <div class="confirm-badge">
+        <i class="ico ico-tick" aria-hidden="true"></i>
+      </div>
+      <h1 class="t-display-headline">You're all set, Craig!</h1>
+      <p class="t-body t-secondary">Your order is confirmed. We will keep you updated every step of the way.</p>
+      <div class="confirm-number">
+        Order <strong style="color: var(--type-secondary);">#AO-228359</strong> · <span id="confirm-date-timestamp">Today</span>
+      </div>
+    </div>
+
+    <!-- Delivery Detail card -->
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h2 class="t-title" style="margin-bottom: 0.75rem;">Your delivery information</h2>
+      <p class="t-body-sm" id="confirm-delivery-time" style="font-weight: 600; margin-bottom: 0.25rem;">Standard All Day — Thursday 25 Jun</p>
+      <p class="t-body-sm t-secondary" id="confirm-delivery-addr">14 Maple Close, Manchester, M14 5RQ</p>
+      <div class="card-divider"></div>
+      <div class="notice notice-success">
+        <i class="ico ico-tick-circle notice-icon" aria-hidden="true"></i>
+        <div class="notice-content">
+          <span class="notice-body">A confirmation email has been sent to <strong id="confirm-email-addr">name@example.com</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Next steps card -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <h2 class="t-title" style="margin-bottom: 1rem;">What happens next</h2>
+      
+      <div style="display: flex; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-30);">
+        <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--type-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0;">1</div>
+        <div>
+          <p class="t-body-sm" style="font-weight: 600; color: var(--type-primary);">Delivery scheduling locked in</p>
+          <p class="t-body-sm t-secondary">Our crews will allocate your slots and dispatch updates.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; padding: 0.75rem 0;">
+        <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--type-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0;">2</div>
+        <div>
+          <p class="t-body-sm" style="font-weight: 600; color: var(--type-primary);">Delivery morning sms alert</p>
+          <p class="t-body-sm t-secondary">On delivery morning, you will receive a 4-hour slot and track link.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Continue Buttons -->
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <button type="button" class="btn btn-primary btn-full" id="btn-track-order">Track your order</button>
+      <button type="button" class="btn btn-secondary btn-full" id="btn-continue-shop">Continue shopping</button>
+    </div>
+  </div>
+
+  <!-- State & Controller JavaScript -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ==========================================================
+      // State Management
+      // ==========================================================
+      const state = {
+        currentStep: 0, // 0 = Delivery, 1 = Contact, 2 = Payment
+        stepsCompleted: [false, false, false],
+        
+        addressPhase: 'lookup', // 'lookup' | 'select' | 'confirmed'
+        postcode: '',
+        selectedAddress: '',
+        
+        deliveryDay: '',
+        deliveryDayPrice: 0.0,
+        deliveryTime: 'Standard All Day (8am - 6pm)',
+        deliveryTimePrice: 0.0,
+
+        contact: {
+          email: '',
+          title: 'Mr',
+          firstname: '',
+          lastname: '',
+          phone: ''
+        },
+
+        payment: {
+          method: 'card',
+          cardNumber: '',
+          cardExpiry: '',
+          cardCvv: '',
+          termsAccepted: false
+        }
+      };
+
+      // ==========================================================
+      // DOM Selectors
+      // ==========================================================
+      const tabs = [
+        document.getElementById('tab-delivery'),
+        document.getElementById('tab-contact'),
+        document.getElementById('tab-payment')
+      ];
+
+      const panels = [
+        document.getElementById('panel-delivery'),
+        document.getElementById('panel-contact'),
+        document.getElementById('panel-payment')
+      ];
+
+      // Step 1 selectors
+      const postcodeLookupInput = document.getElementById('lookup-postcode');
+      const btnLookupPostcode = document.getElementById('btn-lookup-postcode');
+      const btnLookupText = document.getElementById('btn-lookup-text');
+      const postcodeError = document.getElementById('lookup-postcode-error');
+
+      const selectAddressField = document.getElementById('address-select');
+      const selectAddressError = document.getElementById('address-select-error');
+      const btnConfirmAddress = document.getElementById('btn-confirm-address');
+      const btnChangePostcode = document.getElementById('btn-change-postcode');
+
+      const confirmedAddressText = document.getElementById('confirmed-address-text');
+      const btnAmendAddress = document.getElementById('btn-amend-address');
+
+      const sectionDeliveryDate = document.getElementById('section-delivery-date');
+      const deliveryPills = document.querySelectorAll('.delivery-pills input[name="delivery-day"]');
+      const deliveryPillsContainer = document.getElementById('delivery-pills-container');
+      const btnSlideCalendar = document.getElementById('btn-slide-calendar');
+      const timeSlotPicker = document.getElementById('time-slot-picker');
+      const timeSlotRadios = document.querySelectorAll('input[name="delivery-time"]');
+
+      const btnDeliveryContinue = document.getElementById('btn-delivery-continue');
+
+      // Step 2 selectors
+      const inputEmail = document.getElementById('contact-email');
+      const inputEmailError = document.getElementById('contact-email-error');
+      const selectTitle = document.getElementById('contact-title');
+      const inputFirstname = document.getElementById('contact-firstname');
+      const inputFirstnameError = document.getElementById('contact-firstname-error');
+      const inputLastname = document.getElementById('contact-lastname');
+      const inputLastnameError = document.getElementById('contact-lastname-error');
+      const inputPhone = document.getElementById('contact-phone');
+      const inputPhoneError = document.getElementById('contact-phone-error');
+      const btnContactContinue = document.getElementById('btn-contact-continue');
+
+      // Step 3 selectors
+      const paymentCardRadio = document.querySelector('input[name="payment-method"][value="card"]');
+      const paymentPaypalRadio = document.querySelector('input[name="payment-method"][value="paypal"]');
+      const paymentFinanceRadio = document.querySelector('input[name="payment-method"][value="finance"]');
+
+      const cardDetailsContainer = document.getElementById('payment-card-details');
+      const paypalMessageContainer = document.getElementById('payment-paypal-message');
+      const financeDetailsContainer = document.getElementById('payment-finance-details');
+
+      const inputCardNum = document.getElementById('card-num');
+      const inputCardNumError = document.getElementById('card-num-error');
+      const inputCardExpiry = document.getElementById('card-expiry');
+      const inputCardExpiryError = document.getElementById('card-expiry-error');
+      const inputCardCvv = document.getElementById('card-cvv');
+      const inputCardCvvError = document.getElementById('card-cvv-error');
+
+      const checkTerms = document.getElementById('terms-accept');
+      const termsError = document.getElementById('terms-accept-error');
+      const btnPlaceOrder = document.getElementById('btn-place-order');
+      const btnPlaceOrderText = document.getElementById('btn-place-order-text');
+
+      // Summary selectors
+      const summaryDeliveryCharge = document.getElementById('summary-delivery-charge');
+      const summaryLineSlot = document.getElementById('summary-line-slot');
+      const summarySlotCharge = document.getElementById('summary-slot-charge');
+      const summaryTotalPrice = document.getElementById('summary-total-price');
+      const deliveryIndicatorNotice = document.getElementById('delivery-indicator-notice');
+      const deliveryIndicatorText = document.getElementById('delivery-indicator-text');
+
+      // Confirmation screen selectors
+      const checkoutGrid = document.getElementById('checkout-main-grid');
+      const stepsNav = document.getElementById('steps-nav');
+      const confirmationScreen = document.getElementById('confirmation-screen');
+      const confirmDeliveryTime = document.getElementById('confirm-delivery-time');
+      const confirmDeliveryAddr = document.getElementById('confirm-delivery-addr');
+      const confirmEmailAddr = document.getElementById('confirm-email-addr');
+      const confirmDateTimestamp = document.getElementById('confirm-date-timestamp');
+
+      // ==========================================================
+      // Step Controller
+      // ==========================================================
+      function goToStep(stepIndex) {
+        if (stepIndex > state.currentStep && !state.stepsCompleted[stepIndex - 1]) {
+          return; // Block jumping forward if prior step incomplete
+        }
+
+        state.currentStep = stepIndex;
+
+        // Toggle active panels
+        panels.forEach((panel, idx) => {
+          panel.classList.toggle('is-active', idx === stepIndex);
+        });
+
+        // Update tabs visual state
+        tabs.forEach((tab, idx) => {
+          const isActive = idx === stepIndex;
+          const isCompleted = state.stepsCompleted[idx];
+          
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            tab.setAttribute('aria-current', 'step');
+            tab.classList.remove('steps__tab--completed');
+            tab.style.cursor = 'pointer';
+          } else if (isCompleted) {
+            tab.removeAttribute('aria-current');
+            tab.classList.add('steps__tab--completed');
+            tab.style.cursor = 'pointer';
+          } else {
+            tab.removeAttribute('aria-current');
+            tab.classList.remove('steps__tab--completed');
+            tab.style.cursor = 'not-allowed';
+          }
+        });
+      }
+
+      // Initialize tabs click
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          if (idx === state.currentStep || state.stepsCompleted[idx] || (idx > 0 && state.stepsCompleted[idx - 1])) {
+            goToStep(idx);
+          }
+        });
+      });
+
+      // ==========================================================
+      // Step 1 Interactivity (Address & Calendar Picker)
+      // ==========================================================
+
+      // Address Phase Toggler
+      function setAddressPhase(phase) {
+        state.addressPhase = phase;
+        document.getElementById('address-phase-lookup').style.display = (phase === 'lookup') ? 'block' : 'none';
+        document.getElementById('address-phase-select').style.display = (phase === 'select') ? 'block' : 'none';
+        document.getElementById('address-phase-confirmed').style.display = (phase === 'confirmed') ? 'block' : 'none';
+
+        if (phase === 'confirmed') {
+          sectionDeliveryDate.style.opacity = '1';
+          sectionDeliveryDate.style.pointerEvents = 'auto';
+          deliveryIndicatorNotice.className = 'notice notice-success';
+          deliveryIndicatorText.innerHTML = `Delivering to <strong style="color: var(--type-primary);">${state.selectedAddress}</strong>. Choose slot below.`;
+        } else {
+          sectionDeliveryDate.style.opacity = '0.5';
+          sectionDeliveryDate.style.pointerEvents = 'none';
+          deliveryIndicatorNotice.className = 'notice notice-info';
+          deliveryIndicatorText.textContent = 'Please select your delivery address to see dates.';
+          btnDeliveryContinue.disabled = true;
+        }
+      }
+
+      // Postcode lookup action
+      btnLookupPostcode.addEventListener('click', () => {
+        const val = postcodeLookupInput.value.trim().toUpperCase();
+        
+        // Basic UK postcode regex check
+        const postcodeRegex = /^[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}$/i;
+        if (!val) {
+          postcodeLookupInput.classList.add('is-error');
+          postcodeError.textContent = 'Enter a postcode to continue.';
+          postcodeError.style.display = 'block';
+          return;
+        }
+
+        if (!postcodeRegex.test(val)) {
+          postcodeLookupInput.classList.add('is-error');
+          postcodeError.textContent = 'Enter a valid UK postcode (e.g. M1 1AA).';
+          postcodeError.style.display = 'block';
+          return;
+        }
+
+        // Success state validation
+        postcodeLookupInput.classList.remove('is-error');
+        postcodeLookupInput.classList.add('is-success');
+        postcodeError.style.display = 'none';
+
+        // Fake API loading state
+        btnLookupPostcode.disabled = true;
+        btnLookupText.innerHTML = '<div class="spinner spinner-sm spinner-white" style="margin-right: 0.25rem;"></div> Finding...';
+
+        setTimeout(() => {
+          btnLookupPostcode.disabled = false;
+          btnLookupText.textContent = 'Find address';
+          state.postcode = val;
+          setAddressPhase('select');
+        }, 1000);
+      });
+
+      btnConfirmAddress.addEventListener('click', () => {
+        const selVal = selectAddressField.value;
+        if (!selVal) {
+          selectAddressField.classList.add('is-error');
+          selectAddressError.textContent = 'Please choose an address from the list.';
+          selectAddressError.style.display = 'block';
+          return;
+        }
+
+        selectAddressField.classList.remove('is-error');
+        selectAddressError.style.display = 'none';
+
+        const opt = selectAddressField.options[selectAddressField.selectedIndex];
+        state.selectedAddress = opt.text;
+        confirmedAddressText.textContent = opt.text;
+
+        setAddressPhase('confirmed');
+      });
+
+      btnChangePostcode.addEventListener('click', (e) => {
+        e.preventDefault();
+        postcodeLookupInput.classList.remove('is-success');
+        postcodeLookupInput.value = '';
+        setAddressPhase('lookup');
+      });
+
+      btnAmendAddress.addEventListener('click', (e) => {
+        e.preventDefault();
+        setAddressPhase('select');
+      });
+
+      // Horizontal day calendar controls
+      btnSlideCalendar.addEventListener('click', () => {
+        deliveryPillsContainer.scrollBy({ left: 120, behavior: 'smooth' });
+      });
+
+      // Day selector click
+      deliveryPills.forEach(pill => {
+        pill.addEventListener('change', () => {
+          state.deliveryDay = pill.value;
+          state.deliveryDayPrice = parseFloat(pill.dataset.price);
+          
+          timeSlotPicker.style.display = 'block';
+          updateOrderSummaryPrice();
+          validateDeliveryStep();
+        });
+      });
+
+      // Time slot selection click
+      timeSlotRadios.forEach(slotRadio => {
+        slotRadio.addEventListener('change', () => {
+          state.deliveryTime = slotRadio.value;
+          state.deliveryTimePrice = parseFloat(slotRadio.dataset.priceAdd);
+          updateOrderSummaryPrice();
+          validateDeliveryStep();
+        });
+      });
+
+      function updateOrderSummaryPrice() {
+        const itemPrice = 549.00;
+        let total = itemPrice + state.deliveryDayPrice + state.deliveryTimePrice;
+
+        // Update day price output
+        if (state.deliveryDayPrice === 0) {
+          summaryDeliveryCharge.textContent = 'FREE';
+        } else {
+          summaryDeliveryCharge.textContent = `£${state.deliveryDayPrice.toFixed(2)}`;
+        }
+
+        // Update slot price line
+        if (state.deliveryTimePrice > 0) {
+          summaryLineSlot.style.display = 'flex';
+          summarySlotCharge.textContent = `£${state.deliveryTimePrice.toFixed(2)}`;
+        } else {
+          summaryLineSlot.style.display = 'none';
+        }
+
+        summaryTotalPrice.textContent = `£${total.toFixed(2)}`;
+      }
+
+      function validateDeliveryStep() {
+        if (state.addressPhase === 'confirmed' && state.deliveryDay !== '' && state.deliveryTime !== '') {
+          btnDeliveryContinue.disabled = false;
+        } else {
+          btnDeliveryContinue.disabled = true;
+        }
+      }
+
+      btnDeliveryContinue.addEventListener('click', () => {
+        state.stepsCompleted[0] = true;
+        goToStep(1);
+      });
+
+      // ==========================================================
+      // Step 2 Interactivity (Contact Form Validation)
+      // ==========================================================
+      function validateContactForm() {
+        let isValid = true;
+
+        // Email validation
+        const emailVal = inputEmail.value.trim();
+        const atPos = emailVal.indexOf('@');
+        if (!emailVal) {
+          inputEmail.classList.add('is-error');
+          inputEmailError.textContent = 'Enter your email address.';
+          inputEmailError.style.display = 'block';
+          isValid = false;
+        } else if (atPos < 1 || emailVal.indexOf('.', atPos) < atPos + 2) {
+          inputEmail.classList.add('is-error');
+          inputEmailError.textContent = 'Enter a valid email address (e.g. name@example.com).';
+          inputEmailError.style.display = 'block';
+          isValid = false;
+        } else {
+          inputEmail.classList.remove('is-error');
+          inputEmail.classList.add('is-success');
+          inputEmailError.style.display = 'none';
+        }
+
+        // Firstname validation
+        const fnVal = inputFirstname.value.trim();
+        if (!fnVal) {
+          inputFirstname.classList.add('is-error');
+          inputFirstnameError.textContent = 'Enter your first name.';
+          inputFirstnameError.style.display = 'block';
+          isValid = false;
+        } else {
+          inputFirstname.classList.remove('is-error');
+          inputFirstname.classList.add('is-success');
+          inputFirstnameError.style.display = 'none';
+        }
+
+        // Lastname validation
+        const lnVal = inputLastname.value.trim();
+        if (!lnVal) {
+          inputLastname.classList.add('is-error');
+          inputLastnameError.textContent = 'Enter your last name.';
+          inputLastnameError.style.display = 'block';
+          isValid = false;
+        } else {
+          inputLastname.classList.remove('is-error');
+          inputLastname.classList.add('is-success');
+          inputLastnameError.style.display = 'none';
+        }
+
+        // Mobile validation (starts with 07 and has 11 digits)
+        const phoneVal = inputPhone.value.replace(/\s+/g, '');
+        if (!phoneVal) {
+          inputPhone.classList.add('is-error');
+          inputPhoneError.textContent = 'Enter your mobile number.';
+          inputPhoneError.style.display = 'block';
+          isValid = false;
+        } else if (!/^07\d{9}$/.test(phoneVal)) {
+          inputPhone.classList.add('is-error');
+          inputPhoneError.textContent = 'Enter a valid UK mobile number starting with 07 (11 digits).';
+          inputPhoneError.style.display = 'block';
+          isValid = false;
+        } else {
+          inputPhone.classList.remove('is-error');
+          inputPhone.classList.add('is-success');
+          inputPhoneError.style.display = 'none';
+        }
+
+        return isValid;
+      }
+
+      btnContactContinue.addEventListener('click', () => {
+        if (validateContactForm()) {
+          state.contact.email = inputEmail.value.trim();
+          state.contact.title = selectTitle.value;
+          state.contact.firstname = inputFirstname.value.trim();
+          state.contact.lastname = inputLastname.value.trim();
+          state.contact.phone = inputPhone.value.trim();
+
+          state.stepsCompleted[1] = true;
+          goToStep(2);
+        }
+      });
+
+      // ==========================================================
+      // Step 3 Interactivity (Payment & Terms Check)
+      // ==========================================================
+      const paymentRadios = document.querySelectorAll('input[name="payment-method"]');
+      paymentRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          state.payment.method = radio.value;
+          
+          cardDetailsContainer.style.display = (radio.value === 'card') ? 'block' : 'none';
+          paypalMessageContainer.style.display = (radio.value === 'paypal') ? 'block' : 'none';
+          financeDetailsContainer.style.display = (radio.value === 'finance') ? 'block' : 'none';
+        });
+      });
+
+      function validatePaymentForm() {
+        let isValid = true;
+
+        if (state.payment.method === 'card') {
+          // Card Number (mocking 16 digits check)
+          const numVal = inputCardNum.value.replace(/\s+/g, '');
+          if (!numVal || !/^\d{16}$/.test(numVal)) {
+            inputCardNum.classList.add('is-error');
+            inputCardNumError.textContent = 'Enter a valid 16-digit card number.';
+            inputCardNumError.style.display = 'block';
+            isValid = false;
+          } else {
+            inputCardNum.classList.remove('is-error');
+            inputCardNumError.style.display = 'none';
+          }
+
+          // Card Expiry (MM/YY check)
+          const expVal = inputCardExpiry.value.trim();
+          if (!expVal || !/^(0[1-9]|1[0-2])\/\d{2}$/.test(expVal)) {
+            inputCardExpiry.classList.add('is-error');
+            inputCardExpiryError.textContent = 'Enter a valid expiry date (MM/YY).';
+            inputCardExpiryError.style.display = 'block';
+            isValid = false;
+          } else {
+            inputCardExpiry.classList.remove('is-error');
+            inputCardExpiryError.style.display = 'none';
+          }
+
+          // Card CVV (3 or 4 digits)
+          const cvvVal = inputCardCvv.value.trim();
+          if (!cvvVal || !/^\d{3,4}$/.test(cvvVal)) {
+            inputCardCvv.classList.add('is-error');
+            inputCardCvvError.textContent = 'Enter your 3 or 4 digit CVV code.';
+            inputCardCvvError.style.display = 'block';
+            isValid = false;
+          } else {
+            inputCardCvv.classList.remove('is-error');
+            inputCardCvvError.style.display = 'none';
+          }
+        }
+
+        // Terms checked
+        if (!checkTerms.checked) {
+          termsError.textContent = 'You must accept the terms and conditions to place your order.';
+          termsError.style.display = 'block';
+          isValid = false;
+        } else {
+          termsError.style.display = 'none';
+        }
+
+        return isValid;
+      }
+
+      btnPlaceOrder.addEventListener('click', () => {
+        if (validatePaymentForm()) {
+          // Loading animation state on Place Order
+          btnPlaceOrder.disabled = true;
+          btnPlaceOrderText.innerHTML = '<div class="spinner spinner-sm spinner-white" style="margin-right: 0.5rem;"></div> Processing Secure Payment...';
+
+          setTimeout(() => {
+            // Success: render confirmation screen
+            state.stepsCompleted[2] = true;
+            
+            // Format dates & variables for confirmation screen
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const d = new Date();
+            const dateStr = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+            confirmDateTimestamp.textContent = dateStr;
+
+            confirmDeliveryTime.textContent = `${state.deliveryTime} — ${state.deliveryDay}`;
+            confirmDeliveryAddr.textContent = state.selectedAddress;
+            confirmEmailAddr.textContent = state.contact.email;
+
+            // Smooth transition - hide grid and steps nav, reveal confirmation screen
+            checkoutGrid.style.display = 'none';
+            stepsNav.style.display = 'none';
+            confirmationScreen.style.display = 'block';
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }, 1500);
+        }
+      });
+
+      // Actions on Confirmation screen
+      document.getElementById('btn-track-order').addEventListener('click', () => {
+        alert('Navigating to: Order tracker (Prototype Link)');
+      });
+
+      document.getElementById('btn-continue-shop').addEventListener('click', () => {
+        alert('Navigating back to: AO Homepage (Prototype Link)');
+      });
+
+    })();
+  </script>
+</body>
+</html>

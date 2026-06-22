@@ -1,5 +1,61 @@
 # Changelog
 
+## v2.6.0 — 2026-06-21
+
+Kit consistency audit, notice component overhaul, and checkout-flow-v2 prototype.
+
+### Kit consistency audit
+
+Full pass aligning all active output files against the updated kit source. Changes applied to `kit/components.md`, `kit/typography.md`, `kit/patterns.md`, `output/examples/allComponents.html`, `output/examples/componentLibrary.html`, `output/examples/design-token-audit.html`, and `output/prototypes/checkout-flow.html`.
+
+- **Link underlines removed** — `.t-link` and `.t-link-sm` now `text-decoration: none` everywhere. Hover adds underline; default state relies on colour + weight. Table description in `kit/typography.md` updated accordingly.
+- **`#fff` → `var(--ui-core-base)` throughout** — field inputs, toggle items, toggle item inputs, cards, and accordion headers now use the token instead of the raw hex. Ensures components render correctly on non-white surfaces.
+- **`:focus` → `:focus-visible` on field inputs** — keyboard-only focus ring (does not trigger on mouse click). Applied to `field-input` in all active files and `kit/components.md`.
+- **Toggle input focus ring** — `input:focus-visible` ring added to the inner radio/checkbox element in addition to the parent `:has(:focus-visible)` container rule.
+- **Radio checked inset** — `box-shadow: inset 0 0 0 4px #fff` → `box-shadow: inset 0 0 0 4px var(--ui-core-base)`.
+
+### Button state expansion (`kit/components.md`)
+
+Primary, secondary, and tertiary buttons now document all 8 states:
+
+- `prefers-reduced-motion` wrapper around the `:active` `translateY(1px)` transform
+- `:not(:disabled):not(.is-disabled)` guards on hover/active to prevent style bleed
+- `disabled` / `is-disabled` state (gray-30 background, gray-70 text, `cursor: not-allowed`)
+- `is-loading` (0.7 opacity, `pointer-events: none`)
+- `is-error` / `is-success` states on primary button (error-accent and success-accent backgrounds)
+
+### Notice component overhaul (`kit/components.md`)
+
+- **Variant rename** — `notice-highlight` deprecated in favour of `notice-info` (matches production Strata class name). CSS maps `notice-info` to `--ui-highlight-base` background.
+- **Saturated notice backgrounds** — warning, success, and error variants now use purpose-built `--notice-*-bg` tokens (`#ffe3c2`, `#befcc8`, `#ffd8d2`) rather than the generic `ui-*-base` surfaces, matching production component backgrounds.
+- **`--notice-*-bg` tokens added to `:root`** across all active output files.
+- **Stacked layout enforced** — notice structure is `icon + .notice-content > .notice-title + .notice-body + optional .notice-link`. Title on its own bold line; body below. Icons top-aligned (flex-start), 24×24px. Applied across all instances in checkout-flow-v2.
+
+### New checkout flow pattern (`kit/patterns.md`)
+
+§10 Checkout flow added — the first full checkout blueprint in the kit:
+
+- Step navigator (chevron tabs with active/completed/unreached states)
+- Delivery calendar layout (horizontal scrollable day pills + time-slot radio list)
+- Order summary component (product grid + service lines + line items + total)
+- Bottom sheet modal (mobile slide-up, desktop centred dialog, focus trap, `prefers-reduced-motion`)
+- Checkout grid layout (mobile single-column, 3:2 two-column at 900px+, sticky sidebar)
+- Flow rules (one step visible at a time, Five Star upsell gate, live order total recalculation)
+
+### New prototype: `checkout-flow-v2.html`
+
+Rebuilt from the updated kit for side-by-side comparison with the original:
+
+- Button focus ring uses canonical `outline: 3px solid var(--action-secondary-glow)` (not custom box-shadow)
+- `text-wrap: balance` on all display/title-lg heading classes
+- `notice-info` variant with proper stacked `notice-title + notice-body` structure throughout
+- Link hover states (`text-decoration: underline`) and `focus-visible` rings on all text links
+- Duplicate `style` attribute on `#summary-fivestar` fixed (invalid HTML in v1)
+- `btn-sm` size class added
+- Duplicate `background` declaration in body styles removed
+
+---
+
 ## v2.5.1 — 2026-06-18
 
 Header/Nav component fully documented from working prototypes.
